@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>單元 5：溫度與熱｜國中理化互動教學網站</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #0f4c81;
+      --primary-hover: #0a365c;
+      --accent: #ea580c;
+      --accent-soft: #fff7ed;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    /* 頂部導覽列 */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #0f4c81 100%);
+      color: #ffffff;
+      padding: 20px 28px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .title-group p {
+      margin: 4px 0 0;
+      font-size: 18px;
+      color: #cbd5e1;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .student-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .student-box label {
+      font-size: 18px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .student-box input {
+      font-size: 18px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: none;
+      width: 160px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* 通用大按鈕 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 19px;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background: #c2410c;
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    .btn-teal:hover {
+      background: #0f766e;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: #eff6ff;
+    }
+
+    .btn-teacher {
+      background: #facc15;
+      color: #0f172a;
+      border-color: #eab308;
+    }
+
+    .btn-teacher:hover {
+      background: #eab308;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      background: #991b1b;
+    }
+
+    /* 主容器 */
+    main {
+      max-width: 1360px;
+      margin: 26px auto 48px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .section-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 2px solid #e2e8f0;
+      padding: 26px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 3px solid #e2e8f0;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* 分頁切換按鈕群 */
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      font-size: 19px;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 10px rgba(15, 76, 129, 0.25);
+    }
+
+    .tab-btn.tier-b.active {
+      background: #15803d;
+      border-color: #15803d;
+    }
+
+    .tab-btn.tier-bpp.active {
+      background: #d97706;
+      border-color: #d97706;
+    }
+
+    .tab-btn.tier-ap.active {
+      background: #b91c1c;
+      border-color: #b91c1c;
+    }
+
+    /* 互動模擬區佈局 */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .control-panel {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .val-badge {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 2px 12px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 12px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    select.big-select {
+      font-size: 19px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #ffffff;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .action-row .btn {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    /* 視覺化畫布區 */
+    .visual-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .canvas-wrap {
+      background: #0f172a;
+      border-radius: 14px;
+      padding: 14px;
+      border: 3px solid #334155;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    canvas {
+      width: 100%;
+      max-width: 780px;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+
+    .result-box {
+      background: var(--teal-soft);
+      border: 2px solid var(--teal);
+      border-radius: 14px;
+      padding: 18px 22px;
+      font-size: 20px;
+    }
+
+    .result-box.hidden-mode {
+      background: #fef3c7;
+      border-color: #d97706;
+      text-align: center;
+      font-weight: 700;
+      color: #92400e;
+    }
+
+    .formula-line {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 6px;
+    }
+
+    /* 題組區 */
+    .quiz-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 22px;
+      margin-bottom: 20px;
+    }
+
+    .score-pill {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .question-card {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      transition: border-color 0.2s;
+    }
+
+    .question-card.answered-correct {
+      border-color: var(--success);
+      background: #f0fdf4;
+    }
+
+    .question-card.answered-wrong {
+      border-color: var(--danger);
+      background: #fef2f2;
+    }
+
+    .q-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 16px;
+      color: var(--text);
+    }
+
+    .q-badge {
+      display: inline-block;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-right: 8px;
+      color: #ffffff;
+      vertical-align: middle;
+    }
+
+    .q-badge.b { background: #15803d; }
+    .q-badge.bpp { background: #d97706; }
+    .q-badge.ap { background: #b91c1c; }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-btn {
+      text-align: left;
+      font-size: 19px;
+      font-weight: 700;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .q-feedback {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .feedback-text {
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .feedback-text.ok { color: var(--success); }
+    .feedback-text.err { color: var(--danger); }
+
+    .explain-box {
+      margin-top: 14px;
+      padding: 16px 18px;
+      background: #ffffff;
+      border-left: 6px solid var(--primary);
+      border-radius: 10px;
+      font-size: 18px;
+      color: var(--text);
+      display: none;
+    }
+
+    .explain-box.open {
+      display: block;
+    }
+
+    /* 教師後台 Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 1100px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 3px solid #e2e8f0;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 28px;
+      color: var(--primary);
+    }
+
+    .stats-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .stat-card .label {
+      font-size: 17px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .stat-card .value {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      margin-top: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 17px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .pin-box {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+      max-width: 460px;
+      margin: 20px auto;
+    }
+
+    .pin-box input {
+      font-size: 22px;
+      padding: 10px 14px;
+      width: 180px;
+      text-align: center;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      margin: 12px 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="title-group">
+        <h1>單元 5：溫度與熱｜互動教學網站</h1>
+        <p>國中二年級自然科（理化）｜教室大螢幕投影＆平板練習專用</p>
+      </div>
+      <div class="header-controls">
+        <div class="student-box">
+          <label for="studentNameInput">學生姓名／座號：</label>
+          <input id="studentNameInput" type="text" placeholder="例：801-05 小明" value="課堂練習生" />
+        </div>
+        <button id="openTeacherBtn" class="btn btn-teacher" type="button">教師後台</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 區塊一：互動模擬實驗室 -->
+    <section class="section-card" aria-labelledby="simSectionTitle">
+      <div class="section-header">
+        <h2 id="simSectionTitle" class="section-title">🔬 區塊一｜互動模擬實驗室</h2>
+        <div class="tab-group" role="tablist" aria-label="模擬器切換">
+          <button id="simTabHeat" class="tab-btn active" type="button" role="tab" aria-selected="true">熱平衡與比熱實驗室</button>
+          <button id="simTabScale" class="tab-btn" type="button" role="tab" aria-selected="false">溫標換算與線段比例儀</button>
+        </div>
+      </div>
+
+      <!-- 模擬器 A：熱平衡與比熱 -->
+      <div id="simPaneHeat" class="sim-grid">
+        <div class="control-panel">
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="materialSelect">高溫物體材質（比熱 s）</label>
+            </div>
+            <select id="materialSelect" class="big-select">
+              <option value="0.09" data-name="銅塊" data-color="#d97706">銅塊（s = 0.09 cal/g·°C）</option>
+              <option value="0.11" data-name="鐵塊" data-color="#64748b">鐵塊（s = 0.11 cal/g·°C）</option>
+              <option value="0.22" data-name="鋁塊" data-color="#94a3b8">鋁塊（s = 0.22 cal/g·°C）</option>
+              <option value="1.00" data-name="熱水" data-color="#ef4444">純水（s = 1.00 cal/g·°C）</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="hotMass">高溫物體質量 m₁</label>
+              <span id="hotMassVal" class="val-badge">100 g</span>
+            </div>
+            <input id="hotMass" type="range" min="50" max="300" step="10" value="100" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="hotTemp">高溫物體初溫 T₁</label>
+              <span id="hotTempVal" class="val-badge">100 °C</span>
+            </div>
+            <input id="hotTemp" type="range" min="40" max="100" step="5" value="100" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="coldMass">冷水質量 m₂（s = 1.0）</label>
+              <span id="coldMassVal" class="val-badge">200 g</span>
+            </div>
+            <input id="coldMass" type="range" min="50" max="400" step="10" value="200" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="coldTemp">冷水初溫 T₂</label>
+              <span id="coldTempVal" class="val-badge">20 °C</span>
+            </div>
+            <input id="coldTemp" type="range" min="5" max="35" step="1" value="20" />
+          </div>
+
+          <div class="toggle-row">
+            <label for="heatLossToggle">開啟「非絕熱環境」散失 15% 熱量</label>
+            <input id="heatLossToggle" type="checkbox" />
+          </div>
+
+          <div class="action-row">
+            <button id="toggleHeatResultBtn" class="btn btn-accent" type="button">隱藏結果</button>
+            <button id="resetHeatBtn" class="btn btn-outline" type="button">一鍵重置</button>
+          </div>
+        </div>
+
+        <div class="visual-stage">
+          <div class="canvas-wrap">
+            <canvas id="heatCanvas" width="760" height="400"></canvas>
+          </div>
+          <div id="heatResultBox" class="result-box"></div>
+        </div>
+      </div>
+
+      <!-- 模擬器 B：溫標換算與線段比例儀 -->
+      <div id="simPaneScale" class="sim-grid hidden">
+        <div class="control-panel">
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="celsiusSlider">目前攝氏溫度（°C）</label>
+              <span id="celsiusVal" class="val-badge">20 °C</span>
+            </div>
+            <input id="celsiusSlider" type="range" min="-50" max="120" step="1" value="20" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="customIceSlider">自訂溫標 °X 冰點（對應 0°C）</label>
+              <span id="customIceVal" class="val-badge">-10 °X</span>
+            </div>
+            <input id="customIceSlider" type="range" min="-40" max="40" step="5" value="-10" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="customBoilSlider">自訂溫標 °X 沸點（對應 100°C）</label>
+              <span id="customBoilVal" class="val-badge">140 °X</span>
+            </div>
+            <input id="customBoilSlider" type="range" min="80" max="240" step="10" value="140" />
+          </div>
+
+          <div class="action-row">
+            <button id="toggleScaleResultBtn" class="btn btn-accent" type="button">隱藏結果</button>
+            <button id="resetScaleBtn" class="btn btn-outline" type="button">一鍵重置</button>
+          </div>
+        </div>
+
+        <div class="visual-stage">
+          <div class="canvas-wrap">
+            <canvas id="scaleCanvas" width="760" height="400"></canvas>
+          </div>
+          <div id="scaleResultBox" class="result-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊二：分級挑戰題組區 -->
+    <section class="section-card" aria-labelledby="quizSectionTitle">
+      <div class="section-header">
+        <h2 id="quizSectionTitle" class="section-title">📝 區塊二｜分級挑戰題組區</h2>
+        <div class="tab-group" role="tablist" aria-label="難度分級切換">
+          <button id="tierTabB" class="tab-btn tier-b active" type="button" data-tier="B">基礎 (B)｜5題</button>
+          <button id="tierTabBpp" class="tab-btn tier-bpp" type="button" data-tier="B++">中等 (B++)｜5題</button>
+          <button id="tierTabAp" class="tab-btn tier-ap" type="button" data-tier="A+">難 (A+)｜5題</button>
+        </div>
+      </div>
+
+      <div class="quiz-status-bar">
+        <div id="quizProgressText" class="score-pill">目前等級：基礎 (B)｜已完成 0 / 5 題｜得分：0 分</div>
+        <button id="retryTierBtn" class="btn btn-outline" type="button">重新作答本等級</button>
+      </div>
+
+      <div id="quizContainer" class="quiz-list"></div>
+    </section>
+  </main>
+
+  <!-- 教師後台 Modal -->
+  <div id="teacherModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="teacherModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="teacherModalTitle">👩‍🏫 教師後台｜學生練習狀況與紀錄分析</h2>
+        <button id="closeTeacherBtn" class="btn btn-outline" type="button">關閉後台</button>
+      </div>
+
+      <!-- 密碼驗證畫面 -->
+      <div id="teacherPinGate" class="pin-box">
+        <p style="font-size: 20px; font-weight: 700; margin-top: 0;">請輸入教師密碼以檢視作答統計</p>
+        <p style="font-size: 16px; color: var(--text-muted);">預設密碼：<strong>1234</strong></p>
+        <input id="teacherPinInput" type="password" placeholder="輸入密碼" />
+        <div style="margin-top: 10px;">
+          <button id="unlockTeacherBtn" class="btn btn-primary" type="button">進入教師後台</button>
+        </div>
+        <p id="pinErrorMsg" style="color: var(--danger); font-weight: 700; display: none; margin-bottom: 0;">密碼錯誤，請再試一次！</p>
+      </div>
+
+      <!-- 教師後台主內容 -->
+      <div id="teacherDashboardBody" class="hidden">
+        <div class="stats-cards">
+          <div class="stat-card">
+            <div class="label">總作答題次</div>
+            <div id="statTotalAttempts" class="value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">整體平均答對率</div>
+            <div id="statOverallAccuracy" class="value">0%</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">基礎 (B) 答對率</div>
+            <div id="statTierB" class="value">--</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">中等 (B++) 答對率</div>
+            <div id="statTierBpp" class="value">--</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">難 (A+) 答對率</div>
+            <div id="statTierAp" class="value">--</div>
+          </div>
+        </div>
+
+        <div class="action-row" style="margin-bottom: 20px;">
+          <button id="exportCsvBtn" class="btn btn-teal" type="button">匯出 CSV 成績單</button>
+          <button id="exportJsonBtn" class="btn btn-primary" type="button">匯出 JSON 備份</button>
+          <label class="btn btn-outline" for="importJsonInput" style="cursor: pointer;">
+            匯入 JSON 紀錄
+            <input id="importJsonInput" type="file" accept=".json" style="display: none;" />
+          </label>
+          <button id="clearRecordsBtn" class="btn btn-danger" type="button">清除所有紀錄</button>
+        </div>
+
+        <h3 style="margin: 14px 0 8px; font-size: 22px; color: var(--primary);">📌 錯題統計排行（優先檢討題目）</h3>
+        <div id="wrongStatsSummary" style="font-size: 18px; padding: 14px; background: var(--surface-alt); border-radius: 12px; border: 2px solid var(--border);">尚無錯題紀錄</div>
+
+        <h3 style="margin: 22px 0 8px; font-size: 22px; color: var(--primary);">📋 學生作答明細紀錄</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>時間</th>
+                <th>學生姓名／座號</th>
+                <th>難度</th>
+                <th>題號與主題</th>
+                <th>學生選擇</th>
+                <th>結果</th>
+              </tr>
+            </thead>
+            <tbody id="recordsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================
+         1. 題庫資料（完全對齊講義單元 5：溫度與熱）
+      ======================== */
+      const QUIZ_DATA = {
+        B: [
+          {
+            id: "B-1",
+            topic: "溫度本質與粒子平均動能",
+            question: "關於「溫度」的科學定義，下列敘述何者正確？",
+            options: [
+              "A. 溫度代表物體內部所含熱量的總和",
+              "B. 溫度代表物體內部粒子運動的「平均動能」",
+              "C. 一大桶 20°C 的水比一滴 20°C 的水平均動能更大",
+              "D. 用雙手觸摸物體就能準確量出物體的溫度"
+            ],
+            answer: 1,
+            explanation: "溫度代表物體內部粒子運動的「平均動能」，與粒子總數（質量）無關。因此一大桶與一滴同為 20°C 的水，其粒子平均動能相同；皮膚只能感覺熱量流入或流出，無法精確測溫。"
+          },
+          {
+            id: "B-2",
+            topic: "華氏與攝氏溫標換算",
+            question: "室溫顯示為 77°F，換算成攝氏溫度（°C）是多少？",
+            options: [
+              "A. 20°C",
+              "B. 25°C",
+              "C. 30°C",
+              "D. 45°C"
+            ],
+            answer: 1,
+            explanation: "利用公式 F = (9/5)C + 32，代入 F = 77：77 - 32 = 45，45 × (5/9) = 25°C。"
+          },
+          {
+            id: "B-3",
+            topic: "熱量基本計算 H = m·s·ΔT",
+            question: "將 200 g 的純水（比熱 1.0 cal/g·°C）從 25°C 加熱到 75°C，共需要吸收多少卡（cal）的熱量？",
+            options: [
+              "A. 5,000 cal",
+              "B. 10,000 cal",
+              "C. 15,000 cal",
+              "D. 20,000 cal"
+            ],
+            answer: 1,
+            explanation: "代入公式 H = m · s · ΔT = 200 × 1.0 × (75 - 25) = 200 × 50 = 10,000 cal（等於 10 kcal）。"
+          },
+          {
+            id: "B-4",
+            topic: "熱的傳播方式",
+            question: "太陽的熱能可以穿過外太空幾乎真空的環境傳到地球，主要是透過哪一種熱傳播方式？",
+            options: [
+              "A. 熱傳導",
+              "B. 熱對流",
+              "C. 熱輻射",
+              "D. 蒸發吸熱"
+            ],
+            answer: 2,
+            explanation: "熱輻射不需要任何介質，以電磁波（主要是紅外線）直線傳播，因此太陽熱能能穿過太空到達地球。"
+          },
+          {
+            id: "B-5",
+            topic: "熱對流的日常應用",
+            question: "教室安裝冷氣機通常裝在牆壁高處，而電暖爐放在地面低處，主要是利用空氣的哪一種熱傳播特性？",
+            options: [
+              "A. 熱傳導：冷空氣會往下沉",
+              "B. 熱對流：冷空氣密度大下降、熱空氣密度小上升",
+              "C. 熱輻射：冷氣只往高處輻射",
+              "D. 比熱不同：冷空氣比熱較小"
+            ],
+            answer: 1,
+            explanation: "流體受熱膨脹、密度變小而上升；遇冷收縮、密度變大而下降，形成「熱對流」循環。"
+          }
+        ],
+        "B++": [
+          {
+            id: "Bpp-1",
+            topic: "紅墨水自製溫度計（線段比例）",
+            question: "小書僮自製紅墨水錐形瓶溫度計，放入 0°C 冰水中液柱高 4 cm，放入 100°C 沸水中液柱高 24 cm。若放入未知溫度的液體中液柱高 9 cm，則該液體溫度為何？",
+            options: [
+              "A. 20°C",
+              "B. 25°C",
+              "C. 30°C",
+              "D. 36°C"
+            ],
+            answer: 1,
+            explanation: "利用線段比例法：(9 - 4) / (24 - 4) = (T - 0) / (100 - 0)，即 5 / 20 = T / 100，解得 T = 25°C。"
+          },
+          {
+            id: "Bpp-2",
+            topic: "自訂溫標換算（僅氏溫標）",
+            question: "僅氏溫度計（°X）將一大氣壓下水的冰點訂為 -10°X、沸點訂為 140°X。請問攝氏 20°C 相當於僅氏溫度計幾度？",
+            options: [
+              "A. 10°X",
+              "B. 20°X",
+              "C. 30°X",
+              "D. 40°X"
+            ],
+            answer: 1,
+            explanation: "依線段比例法：(X - (-10)) / (140 - (-10)) = (20 - 0) / (100 - 0)，即 (X + 10) / 150 = 20 / 100 = 1/5，得 X + 10 = 30，X = 20°X。"
+          },
+          {
+            id: "Bpp-3",
+            topic: "金屬與水的熱平衡（絕熱系統）",
+            question: "將 100 g、100°C 的銅塊（比熱 0.09 cal/g·°C）投入 200 g、20°C 的水中，若不計熱量散失，達成熱平衡時的末溫最接近下列何者？",
+            options: [
+              "A. 23.4°C",
+              "B. 33.3°C",
+              "C. 46.8°C",
+              "D. 60.0°C"
+            ],
+            answer: 0,
+            explanation: "依絕熱系統 H放 = H吸：100 × 0.09 × (100 - T) = 200 × 1.0 × (T - 20)，化簡 900 - 9T = 200T - 4000，209T = 4900，T ≈ 23.44°C。"
+          },
+          {
+            id: "Bpp-4",
+            topic: "顏色表面與熱輻射吸收",
+            question: "關於物體表面性質對熱輻射的影響，下列哪一種設計最能加快太陽能熱水器集熱板的吸熱速率？",
+            options: [
+              "A. 塗成光滑銀白色",
+              "B. 塗成光滑純白色",
+              "C. 塗成粗糙深黑色",
+              "D. 貼上透明鏡面鋁箔"
+            ],
+            answer: 2,
+            explanation: "口訣「深粗好吸好放，淺平善於反射」。深色且粗糙的表面最容易吸收熱輻射。"
+          },
+          {
+            id: "Bpp-5",
+            topic: "保溫瓶的防熱散失設計",
+            question: "不鏽鋼真空保溫瓶的構造中，「雙層不鏽鋼夾層抽成真空」主要是為了阻斷哪兩種熱傳播方式？",
+            options: [
+              "A. 傳導與輻射",
+              "B. 傳導與對流",
+              "C. 對流與輻射",
+              "D. 僅阻斷輻射"
+            ],
+            answer: 1,
+            explanation: "熱傳導與熱對流都需要介質才能進行，抽成真空可徹底防止傳導與對流；內壁鍍銀鏡面才是用來反射熱輻射。"
+          }
+        ],
+        "A+": [
+          {
+            id: "Ap-1",
+            topic: "攝氏與華氏相等溫度",
+            question: "在某一個特定的溫度下，攝氏溫度計與華氏溫度計的「數值」恰好完全相等，請問這個溫度是多少？",
+            options: [
+              "A. 0 度",
+              "B. -32 度",
+              "C. -40 度",
+              "D. -273 度"
+            ],
+            answer: 2,
+            explanation: "令 C = F = x，代入 F = (9/5)C + 32 得 x = (9/5)x + 32，-(4/5)x = 32，解得 x = -40（即 -40°C = -40°F）。"
+          },
+          {
+            id: "Ap-2",
+            topic: "非絕熱環境的熱量散失計算",
+            question: "將 50 g、80°C 的熱水與 50 g、20°C 的冷水在開放的紙杯中混合，實測平衡溫度為 46°C（未達理論的 50°C）。請問混合過程中散失到環境的熱量為多少 cal？",
+            options: [
+              "A. 200 cal",
+              "B. 400 cal",
+              "C. 800 cal",
+              "D. 1,300 cal"
+            ],
+            answer: 1,
+            explanation: "H放 = 50 × 1 × (80 - 46) = 1,700 cal；H吸 = 50 × 1 × (46 - 20) = 1,300 cal。依 H放 = H吸 + H散失，故 H散失 = 1,700 - 1,300 = 400 cal。"
+          },
+          {
+            id: "Ap-3",
+            topic: "比熱與海陸風成因",
+            question: "晴朗的夏夜，臺灣沿海地區常吹起由陸地吹向海面的「陸風」，其主要物理原因為何？",
+            options: [
+              "A. 陸地砂石比熱大、降溫慢，陸面氣壓較高",
+              "B. 陸地砂石比熱小、散熱降溫快，陸面形成高氣壓吹向海面",
+              "C. 海水比熱小、夜間較冷，海面氣壓較低",
+              "D. 夜晚太陽輻射只照在海面上"
+            ],
+            answer: 1,
+            explanation: "砂石比熱小（易熱也易冷），夜晚陸地降溫比海水快，陸地冷空氣下沉形成高氣壓，空氣遂由陸地流向氣壓較低的海面（陸風）。"
+          },
+          {
+            id: "Ap-4",
+            topic: "露營素養題：穩定熱源功率推算",
+            question: "露營時使用固定供熱的卡式爐加熱 500 g 的水，加熱 5 分鐘後水溫從 20°C 升至 50°C（假設熱量完全被水吸收）。請問此卡式爐每分鐘提供水多少卡的熱量？",
+            options: [
+              "A. 1,500 cal/min",
+              "B. 3,000 cal/min",
+              "C. 5,000 cal/min",
+              "D. 15,000 cal/min"
+            ],
+            answer: 1,
+            explanation: "5 分鐘總吸熱 H = 500 × 1.0 × (50 - 20) = 15,000 cal；每分鐘供熱 = 15,000 ÷ 5 = 3,000 cal/min。"
+          },
+          {
+            id: "Ap-5",
+            topic: "露營素養題：野營溫標與悶燒罐原理",
+            question: "野營溫度計（°Y）冰點為 -20°Y、沸點為 180°Y。若熱水在野營溫度計顯示 80°Y，裝進「真空悶燒罐」後為何仍能將生米悶熟？",
+            options: [
+              "A. 80°Y 等於 40°C，悶燒罐內壁會持續發熱升溫",
+              "B. 80°Y 等於 50°C，悶燒罐靠真空夾層減緩熱散失來維持高溫",
+              "C. 80°Y 等於 60°C，悶燒罐能把冷空氣轉為熱能",
+              "D. 80°Y 等於 50°C，悶燒罐是靠增加熱對流加熱"
+            ],
+            answer: 1,
+            explanation: "由線段比例 (80 - (-20)) / (180 - (-20)) = 100 / 200 = 50%，對應攝氏為 50°C。真空悶燒罐本身不會產熱，而是利用真空阻斷傳導與對流、鏡面反射輻射，減緩熱量散失。"
+          }
+        ]
+      };
+
+      const STORAGE_KEY = "unit5_temp_heat_records_v1";
+      const TEACHER_PIN = "1234";
+
+      /* ========================
+         2. 狀態管理
+      ======================== */
+      let heatResultHidden = false;
+      let scaleResultHidden = false;
+      let currentTier = "B";
+      // 記錄當前頁面各題作答狀態：{ "B-1": { selected: 1, isCorrect: true }, ... }
+      const sessionAnswers = {};
+      const explainOpenState = {};
+
+      /* ========================
+         3. 模擬器 A：熱平衡與比熱
+      ======================== */
+      const materialSelect = document.getElementById("materialSelect");
+      const hotMassEl = document.getElementById("hotMass");
+      const hotTempEl = document.getElementById("hotTemp");
+      const coldMassEl = document.getElementById("coldMass");
+      const coldTempEl = document.getElementById("coldTemp");
+      const heatLossToggle = document.getElementById("heatLossToggle");
+      const heatCanvas = document.getElementById("heatCanvas");
+      const heatCtx = heatCanvas.getContext("2d");
+      const heatResultBox = document.getElementById("heatResultBox");
+
+      let particlePhase = 0;
+
+      function getHeatSimData() {
+        const opt = materialSelect.options[materialSelect.selectedIndex];
+        const s1 = parseFloat(opt.value);
+        const name1 = opt.dataset.name;
+        const color1 = opt.dataset.color;
+        const m1 = parseInt(hotMassEl.value, 10);
+        const t1 = parseInt(hotTempEl.value, 10);
+        const m2 = parseInt(coldMassEl.value, 10);
+        const t2 = parseInt(coldTempEl.value, 10);
+        const hasLoss = heatLossToggle.checked;
+
+        // 理論絕熱平衡溫度：m1*s1*(T1 - T) = m2*1*(T - T2)
+        // 若有散失 15%：0.85 * m1*s1*(T1 - T) = m2*1*(T - T2)
+        const effFactor = hasLoss ? 0.85 : 1.0;
+        const numerator = effFactor * m1 * s1 * t1 + m2 * 1.0 * t2;
+        const denominator = effFactor * m1 * s1 + m2 * 1.0;
+        const tFinal = numerator / denominator;
+
+        const hReleased = m1 * s1 * (t1 - tFinal);
+        const hAbsorbed = m2 * 1.0 * (tFinal - t2);
+        const hLost = hReleased - hAbsorbed;
+
+        return { s1, name1, color1, m1, t1, m2, t2, hasLoss, tFinal, hReleased, hAbsorbed, hLost };
+      }
+
+      function updateHeatUI() {
+        const d = getHeatSimData();
+        document.getElementById("hotMassVal").textContent = `${d.m1} g`;
+        document.getElementById("hotTempVal").textContent = `${d.t1} °C`;
+        document.getElementById("coldMassVal").textContent = `${d.m2} g`;
+        document.getElementById("coldTempVal").textContent = `${d.t2} °C`;
+
+        if (heatResultHidden) {
+          heatResultBox.className = "result-box hidden-mode";
+          heatResultBox.innerHTML = "🙈 結果已隱藏！請同學先利用 H<sub>放</sub> = H<sub>吸</sub> 估算平衡溫度，再按「顯示結果」揭曉答案！";
+        } else {
+          heatResultBox.className = "result-box";
+          const lossText = d.hasLoss
+            ? `｜散失熱量 H<sub>散失</sub> = <strong>${d.hLost.toFixed(0)} cal</strong>`
+            : "（絕熱系統：H<sub>放</sub> = H<sub>吸</sub>）";
+          heatResultBox.innerHTML = `
+            <div>熱平衡末溫 T = <strong style="color:#b91c1c; font-size:24px;">${d.tFinal.toFixed(2)} °C</strong> ${lossText}</div>
+            <div class="formula-line">
+              ${d.name1}放熱 H<sub>放</sub> = ${d.m1} × ${d.s1.toFixed(2)} × (${d.t1} - ${d.tFinal.toFixed(2)}) = <strong>${d.hReleased.toFixed(0)} cal</strong>
+              ｜冷水吸熱 H<sub>吸</sub> = ${d.m2} × 1.0 × (${d.tFinal.toFixed(2)} - ${d.t2}) = <strong>${d.hAbsorbed.toFixed(0)} cal</strong>
+            </div>
+          `;
+        }
+      }
+
+      function drawHeatCanvas() {
+        const d = getHeatSimData();
+        const ctx = heatCtx;
+        const w = heatCanvas.width;
+        const h = heatCanvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        // 背景
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillRect(0, 0, w, h);
+
+        // 絕熱外框／非絕熱外框
+        ctx.strokeStyle = d.hasLoss ? "#f97316" : "#0f4c81";
+        ctx.lineWidth = 4;
+        ctx.setLineDash(d.hasLoss ? [10, 8] : []);
+        ctx.strokeRect(30, 30, 450, 340);
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = d.hasLoss ? "#c2410c" : "#0f4c81";
+        ctx.font = "bold 18px Microsoft JhengHei";
+        ctx.fillText(d.hasLoss ? "開放非絕熱環境（熱量會散失）" : "理想絕熱量熱器（無熱量散失）", 48, 60);
+
+        // 燒杯與冷水
+        const beakerX = 110, beakerY = 120, beakerW = 240, beakerH = 210;
+        const waterLevel = beakerY + 55;
+        ctx.fillStyle = "rgba(56, 189, 248, 0.35)";
+        ctx.fillRect(beakerX, waterLevel, beakerW, beakerY + beakerH - waterLevel);
+
+        ctx.strokeStyle = "#334155";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(beakerX, beakerY);
+        ctx.lineTo(beakerX, beakerY + beakerH);
+        ctx.lineTo(beakerX + beakerW, beakerY + beakerH);
+        ctx.lineTo(beakerX + beakerW, beakerY);
+        ctx.stroke();
+
+        // 畫高溫物體在水中
+        const blockSize = 54 + (d.m1 / 300) * 32;
+        const bx = beakerX + (beakerW - blockSize) / 2;
+        const by = beakerY + beakerH - blockSize - 14;
+        ctx.fillStyle = d.color1;
+        ctx.fillRect(bx, by, blockSize, blockSize);
+        ctx.strokeStyle = "#1e293b";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(bx, by, blockSize, blockSize);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 17px Microsoft JhengHei";
+        ctx.textAlign = "center";
+        ctx.fillText(`${d.name1}`, bx + blockSize / 2, by + blockSize / 2 - 4);
+        ctx.fillText(`${d.t1}°C`, bx + blockSize / 2, by + blockSize / 2 + 18);
+
+        // 熱流箭頭（高溫物體 -> 冷水）
+        const pulse = Math.sin(particlePhase * 0.12) * 5;
+        ctx.strokeStyle = "#ef4444";
+        ctx.lineWidth = 3;
+        const arrows = [
+          [bx - 8, by + blockSize / 2, bx - 34 - pulse, by + blockSize / 2],
+          [bx + blockSize + 8, by + blockSize / 2, bx + blockSize + 34 + pulse, by + blockSize / 2]
+        ];
+        arrows.forEach(([x1, y1, x2, y2]) => {
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+        });
+
+        // 動態粒子振動（表示溫度高低＝平均動能）
+        const speedFactor = 0.05 + (d.tFinal / 100) * 0.14;
+        particlePhase += 1;
+        ctx.fillStyle = "#0284c7";
+        for (let i = 0; i < 14; i++) {
+          const px = beakerX + 20 + ((i * 37) % (beakerW - 40)) + Math.sin(particlePhase * speedFactor + i) * 5;
+          const py = waterLevel + 20 + ((i * 29) % 100) + Math.cos(particlePhase * speedFactor + i * 2) * 4;
+          ctx.beginPath();
+          ctx.arc(px, py, 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 若為非絕熱，畫出向上散失波紋
+        if (d.hasLoss) {
+          ctx.fillStyle = "#ea580c";
+          ctx.font = "bold 16px Microsoft JhengHei";
+          ctx.fillText("↑ 熱量散失至空氣中", beakerX + beakerW / 2, beakerY - 12 + Math.sin(particlePhase * 0.1) * 4);
+        }
+
+        // 右側即時溫度計
+        ctx.textAlign = "left";
+        const tx = 540, ty = 70, tw = 34, th = 240;
+        ctx.fillStyle = "#e2e8f0";
+        ctx.fillRect(tx, ty, tw, th);
+        ctx.strokeStyle = "#334155";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(tx, ty, tw, th);
+
+        const displayTemp = heatResultHidden ? null : d.tFinal;
+        const fillRatio = displayTemp === null ? 0.5 : Math.max(0, Math.min(1, displayTemp / 100));
+        const fillH = th * fillRatio;
+
+        ctx.fillStyle = heatResultHidden ? "#94a3b8" : "#ef4444";
+        ctx.fillRect(tx + 4, ty + th - fillH, tw - 8, fillH);
+
+        // 溫度計底部球泡
+        ctx.beginPath();
+        ctx.arc(tx + tw / 2, ty + th + 18, 24, 0, Math.PI * 2);
+        ctx.fillStyle = heatResultHidden ? "#94a3b8" : "#ef4444";
+        ctx.fill();
+        ctx.stroke();
+
+        // 刻度標籤
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 18px Microsoft JhengHei";
+        ctx.fillText("100°C", tx + 46, ty + 10);
+        ctx.fillText("50°C", tx + 46, ty + th / 2 + 6);
+        ctx.fillText("0°C", tx + 46, ty + th + 4);
+
+        ctx.fillStyle = "#b91c1c";
+        ctx.font = "bold 24px Microsoft JhengHei";
+        ctx.fillText(
+          heatResultHidden ? "平衡溫度：？ °C" : `平衡：${d.tFinal.toFixed(1)} °C`,
+          510,
+          375
+        );
+
+        requestAnimationFrame(drawHeatCanvas);
+      }
+
+      /* ========================
+         4. 模擬器 B：溫標換算與線段比例儀
+      ======================== */
+      const celsiusSlider = document.getElementById("celsiusSlider");
+      const customIceSlider = document.getElementById("customIceSlider");
+      const customBoilSlider = document.getElementById("customBoilSlider");
+      const scaleCanvas = document.getElementById("scaleCanvas");
+      const scaleCtx = scaleCanvas.getContext("2d");
+      const scaleResultBox = document.getElementById("scaleResultBox");
+
+      function getScaleData() {
+        const c = parseInt(celsiusSlider.value, 10);
+        const f = (9 / 5) * c + 32;
+        const xIce = parseInt(customIceSlider.value, 10);
+        const xBoil = parseInt(customBoilSlider.value, 10);
+        const xVal = xIce + (c / 100) * (xBoil - xIce);
+        return { c, f, xIce, xBoil, xVal };
+      }
+
+      function updateScaleUI() {
+        const d = getScaleData();
+        document.getElementById("celsiusVal").textContent = `${d.c} °C`;
+        document.getElementById("customIceVal").textContent = `${d.xIce} °X`;
+        document.getElementById("customBoilVal").textContent = `${d.xBoil} °X`;
+
+        if (scaleResultHidden) {
+          scaleResultBox.className = "result-box hidden-mode";
+          scaleResultBox.innerHTML = `🙈 換算結果已隱藏！已知攝氏為 <strong>${d.c} °C</strong>，請同學計算對應的 °F 與 °X！`;
+        } else {
+          scaleResultBox.className = "result-box";
+          scaleResultBox.innerHTML = `
+            <div>攝氏 <strong>${d.c} °C</strong> ＝ 華氏 <strong style="color:#b91c1c;">${d.f.toFixed(1)} °F</strong> ＝ 自訂溫標 <strong style="color:#0f4c81;">${d.xVal.toFixed(1)} °X</strong></div>
+            <div class="formula-line">線段比例：( ${d.c} - 0 ) / 100 ＝ ( ${d.f.toFixed(1)} - 32 ) / 180 ＝ ( ${d.xVal.toFixed(1)} - ${d.xIce} ) / ${d.xBoil - d.xIce}</div>
+          `;
+        }
+        drawScaleCanvas();
+      }
+
+      function drawScaleCanvas() {
+        const d = getScaleData();
+        const ctx = scaleCtx;
+        const w = scaleCanvas.width;
+        const h = scaleCanvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillRect(0, 0, w, h);
+
+        const topY = 85;
+        const botY = 315;
+        const span = botY - topY;
+        // 比例位置（允許超出 0~100 範圍）
+        const ratio = d.c / 100;
+        const curY = botY - ratio * span;
+        const clampedCurY = Math.max(40, Math.min(360, curY));
+
+        // 水平對齊線（冰點、沸點、目前溫度）
+        ctx.strokeStyle = "#94a3b8";
+        ctx.setLineDash([6, 6]);
+        ctx.lineWidth = 2;
+        [topY, botY].forEach((y) => {
+          ctx.beginPath();
+          ctx.moveTo(80, y);
+          ctx.lineTo(w - 60, y);
+          ctx.stroke();
+        });
+        ctx.setLineDash([]);
+
+        // 目前溫度紅線
+        ctx.strokeStyle = "#ef4444";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(70, clampedCurY);
+        ctx.lineTo(w - 50, clampedCurY);
+        ctx.stroke();
+
+        const scales = [
+          { x: 160, title: "攝氏 (°C)", ice: "0°C", boil: "100°C", cur: `${d.c}°C`, color: "#0f4c81", hideVal: false },
+          { x: 380, title: "華氏 (°F)", ice: "32°F", boil: "212°F", cur: `${d.f.toFixed(1)}°F`, color: "#0d9488", hideVal: scaleResultHidden },
+          { x: 600, title: "自訂 (°X)", ice: `${d.xIce}°X`, boil: `${d.xBoil}°X`, cur: `${d.xVal.toFixed(1)}°X`, color: "#ea580c", hideVal: scaleResultHidden }
+        ];
+
+        scales.forEach((s) => {
+          ctx.fillStyle = s.color;
+          ctx.font = "bold 20px Microsoft JhengHei";
+          ctx.textAlign = "center";
+          ctx.fillText(s.title, s.x, 42);
+
+          // 溫度計管身
+          ctx.fillStyle = "#e2e8f0";
+          ctx.fillRect(s.x - 16, 55, 32, 310);
+          ctx.strokeStyle = "#334155";
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(s.x - 16, 55, 32, 310);
+
+          // 水銀柱
+          ctx.fillStyle = s.color;
+          const barTop = clampedCurY;
+          ctx.fillRect(s.x - 10, barTop, 20, 365 - barTop);
+
+          // 標示冰點與沸點
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "bold 17px Microsoft JhengHei";
+          ctx.textAlign = "left";
+          ctx.fillText(`沸點 ${s.boil}`, s.x + 24, topY + 6);
+          ctx.fillText(`冰點 ${s.ice}`, s.x + 24, botY + 6);
+
+          // 標示目前讀數
+          ctx.fillStyle = "#b91c1c";
+          ctx.font = "bold 18px Microsoft JhengHei";
+          ctx.fillText(s.hideVal ? "？" : s.cur, s.x + 24, clampedCurY - 6);
+        });
+      }
+
+      /* ========================
+         5. 題庫渲染與作答紀錄儲存
+      ======================== */
+      function loadRecords() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveRecord(record) {
+        const list = loadRecords();
+        list.unshift(record);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      }
+
+      function renderQuiz() {
+        const list = QUIZ_DATA[currentTier];
+        const container = document.getElementById("quizContainer");
+        container.innerHTML = "";
+
+        let answeredCount = 0;
+        let correctCount = 0;
+
+        list.forEach((item, idx) => {
+          const ansState = sessionAnswers[item.id];
+          if (ansState) {
+            answeredCount += 1;
+            if (ansState.isCorrect) correctCount += 1;
+          }
+
+          const card = document.createElement("div");
+          card.className = "question-card";
+          if (ansState) {
+            card.classList.add(ansState.isCorrect ? "answered-correct" : "answered-wrong");
+          }
+
+          const badgeClass = currentTier === "B" ? "b" : currentTier === "B++" ? "bpp" : "ap";
+          const titleEl = document.createElement("h3");
+          titleEl.className = "q-title";
+          titleEl.innerHTML = `<span class="q-badge ${badgeClass}">${currentTier} 第 ${idx + 1} 題</span>${item.question}`;
+          card.appendChild(titleEl);
+
+          const optGrid = document.createElement("div");
+          optGrid.className = "options-grid";
+
+          item.options.forEach((optText, optIdx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-btn";
+            btn.textContent = optText;
+
+            if (ansState) {
+              btn.disabled = true;
+              if (optIdx === item.answer) {
+                btn.classList.add("correct");
+              } else if (optIdx === ansState.selected && !ansState.isCorrect) {
+                btn.classList.add("wrong");
+              }
+            }
+
+            btn.addEventListener("click", () => handleAnswer(item, optIdx));
+            optGrid.appendChild(btn);
+          });
+
+          card.appendChild(optGrid);
+
+          // 回饋與教師解析按鈕
+          const fbRow = document.createElement("div");
+          fbRow.className = "q-feedback";
+
+          const fbText = document.createElement("div");
+          fbText.className = "feedback-text";
+          if (ansState) {
+            fbText.classList.add(ansState.isCorrect ? "ok" : "err");
+            fbText.textContent = ansState.isCorrect
+              ? "✅ 答對了！觀念非常清楚！"
+              : `❌ 答錯了！正確答案是選項 ${["A", "B", "C", "D"][item.answer]}`;
+          } else {
+            fbText.textContent = "請點選一個答案選項";
+          }
+          fbRow.appendChild(fbText);
+
+          const toggleExpBtn = document.createElement("button");
+          toggleExpBtn.type = "button";
+          toggleExpBtn.className = "btn btn-outline";
+          toggleExpBtn.style.padding = "8px 16px";
+          toggleExpBtn.style.fontSize = "17px";
+          const isOpen = !!explainOpenState[item.id];
+          toggleExpBtn.textContent = isOpen ? "收合教師解析" : "展開教師解析";
+          toggleExpBtn.addEventListener("click", () => {
+            explainOpenState[item.id] = !explainOpenState[item.id];
+            renderQuiz();
+          });
+          fbRow.appendChild(toggleExpBtn);
+          card.appendChild(fbRow);
+
+          const expBox = document.createElement("div");
+          expBox.className = "explain-box" + (isOpen ? " open" : "");
+          expBox.innerHTML = `<strong>【教師解析｜${item.topic}】</strong><br>${item.explanation}`;
+          card.appendChild(expBox);
+
+          container.appendChild(card);
+        });
+
+        const tierLabel = currentTier === "B" ? "基礎 (B)" : currentTier === "B++" ? "中等 (B++)" : "難 (A+)";
+        const score = correctCount * 20;
+        document.getElementById("quizProgressText").textContent =
+          `目前等級：${tierLabel}｜已完成 ${answeredCount} / ${list.length} 題｜得分：${score} 分`;
+      }
+
+      function handleAnswer(item, selectedIdx) {
+        if (sessionAnswers[item.id]) return;
+        const isCorrect = selectedIdx === item.answer;
+        sessionAnswers[item.id] = { selected: selectedIdx, isCorrect };
+        explainOpenState[item.id] = true; // 作答後自動展開解析方便對照
+
+        const studentName = (document.getElementById("studentNameInput").value || "匿名學生").trim();
+        saveRecord({
+          timestamp: new Date().toLocaleString("zh-TW", { hour12: false }),
+          student: studentName,
+          tier: currentTier,
+          questionId: item.id,
+          topic: item.topic,
+          selectedOption: ["A", "B", "C", "D"][selectedIdx],
+          isCorrect
+        });
+
+        renderQuiz();
+      }
+
+      /* ========================
+         6. 教師後台邏輯
+      ======================== */
+      function renderTeacherDashboard() {
+        const records = loadRecords();
+        const total = records.length;
+        const correct = records.filter((r) => r.isCorrect).length;
+        const accuracy = total === 0 ? "0%" : `${Math.round((correct / total) * 100)}%`;
+
+        document.getElementById("statTotalAttempts").textContent = total;
+        document.getElementById("statOverallAccuracy").textContent = accuracy;
+
+        const calcTierAcc = (tier) => {
+          const sub = records.filter((r) => r.tier === tier);
+          if (sub.length === 0) return "--";
+          const ok = sub.filter((r) => r.isCorrect).length;
+          return `${Math.round((ok / sub.length) * 100)}% (${ok}/${sub.length})`;
+        };
+
+        document.getElementById("statTierB").textContent = calcTierAcc("B");
+        document.getElementById("statTierBpp").textContent = calcTierAcc("B++");
+        document.getElementById("statTierAp").textContent = calcTierAcc("A+");
+
+        // 錯題統計
+        const wrongMap = {};
+        records.forEach((r) => {
+          if (!r.isCorrect) {
+            const key = `${r.questionId}｜${r.topic}`;
+            wrongMap[key] = (wrongMap[key] || 0) + 1;
+          }
+        });
+        const wrongSorted = Object.entries(wrongMap).sort((a, b) => b[1] - a[1]);
+        const wrongBox = document.getElementById("wrongStatsSummary");
+        if (wrongSorted.length === 0) {
+          wrongBox.textContent = "目前尚無錯題紀錄！";
+        } else {
+          wrongBox.innerHTML = wrongSorted
+            .slice(0, 5)
+            .map(([k, cnt]) => `• <strong>${k}</strong>：答錯 <strong>${cnt}</strong> 次`)
+            .join("<br>");
+        }
+
+        // 明細表
+        const tbody = document.getElementById("recordsTableBody");
+        tbody.innerHTML = "";
+        if (records.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#64748b;">尚無學生作答紀錄</td></tr>`;
+          return;
+        }
+        records.slice(0, 50).forEach((r) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${r.timestamp}</td>
+            <td>${r.student}</td>
+            <td><strong>${r.tier}</strong></td>
+            <td>${r.questionId}（${r.topic}）</td>
+            <td>選項 ${r.selectedOption}</td>
+            <td style="font-weight:800; color:${r.isCorrect ? "#15803d" : "#b91c1c"};">
+              ${r.isCorrect ? "正確" : "錯誤"}
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      /* ========================
+         7. 事件綁定
+      ======================== */
+      // 模擬器分頁切換
+      document.getElementById("simTabHeat").addEventListener("click", () => {
+        document.getElementById("simTabHeat").classList.add("active");
+        document.getElementById("simTabScale").classList.remove("active");
+        document.getElementById("simPaneHeat").classList.remove("hidden");
+        document.getElementById("simPaneScale").classList.add("hidden");
+      });
+
+      document.getElementById("simTabScale").addEventListener("click", () => {
+        document.getElementById("simTabScale").classList.add("active");
+        document.getElementById("simTabHeat").classList.remove("active");
+        document.getElementById("simPaneScale").classList.remove("hidden");
+        document.getElementById("simPaneHeat").classList.add("hidden");
+        updateScaleUI();
+      });
+
+      // 模擬器 A 控制
+      [materialSelect, hotMassEl, hotTempEl, coldMassEl, coldTempEl, heatLossToggle].forEach((el) => {
+        el.addEventListener("input", updateHeatUI);
+        el.addEventListener("change", updateHeatUI);
+      });
+
+      document.getElementById("toggleHeatResultBtn").addEventListener("click", (e) => {
+        heatResultHidden = !heatResultHidden;
+        e.target.textContent = heatResultHidden ? "顯示結果" : "隱藏結果";
+        updateHeatUI();
+      });
+
+      document.getElementById("resetHeatBtn").addEventListener("click", () => {
+        materialSelect.selectedIndex = 0;
+        hotMassEl.value = 100;
+        hotTempEl.value = 100;
+        coldMassEl.value = 200;
+        coldTempEl.value = 20;
+        heatLossToggle.checked = false;
+        heatResultHidden = false;
+        document.getElementById("toggleHeatResultBtn").textContent = "隱藏結果";
+        updateHeatUI();
+      });
+
+      // 模擬器 B 控制
+      [celsiusSlider, customIceSlider, customBoilSlider].forEach((el) => {
+        el.addEventListener("input", updateScaleUI);
+      });
+
+      document.getElementById("toggleScaleResultBtn").addEventListener("click", (e) => {
+        scaleResultHidden = !scaleResultHidden;
+        e.target.textContent = scaleResultHidden ? "顯示結果" : "隱藏結果";
+        updateScaleUI();
+      });
+
+      document.getElementById("resetScaleBtn").addEventListener("click", () => {
+        celsiusSlider.value = 20;
+        customIceSlider.value = -10;
+        customBoilSlider.value = 140;
+        scaleResultHidden = false;
+        document.getElementById("toggleScaleResultBtn").textContent = "隱藏結果";
+        updateScaleUI();
+      });
+
+      // 題組分頁切換
+      document.querySelectorAll("[data-tier]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-tier]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentTier = btn.dataset.tier;
+          renderQuiz();
+        });
+      });
+
+      document.getElementById("retryTierBtn").addEventListener("click", () => {
+        QUIZ_DATA[currentTier].forEach((q) => {
+          delete sessionAnswers[q.id];
+          delete explainOpenState[q.id];
+        });
+        renderQuiz();
+      });
+
+      // 教師後台開關與密碼鎖
+      const teacherModal = document.getElementById("teacherModal");
+      const pinGate = document.getElementById("teacherPinGate");
+      const dashBody = document.getElementById("teacherDashboardBody");
+
+      document.getElementById("openTeacherBtn").addEventListener("click", () => {
+        teacherModal.classList.add("open");
+        if (!dashBody.classList.contains("hidden")) {
+          renderTeacherDashboard();
+        }
+      });
+
+      document.getElementById("closeTeacherBtn").addEventListener("click", () => {
+        teacherModal.classList.remove("open");
+      });
+
+      document.getElementById("unlockTeacherBtn").addEventListener("click", () => {
+        const val = document.getElementById("teacherPinInput").value.trim();
+        if (val === TEACHER_PIN) {
+          document.getElementById("pinErrorMsg").style.display = "none";
+          pinGate.classList.add("hidden");
+          dashBody.classList.remove("hidden");
+          renderTeacherDashboard();
+        } else {
+          document.getElementById("pinErrorMsg").style.display = "block";
+        }
+      });
+
+      // 匯出 CSV / JSON 與匯入
+      document.getElementById("exportCsvBtn").addEventListener("click", () => {
+        const records = loadRecords();
+        const header = "\uFEFF時間,學生姓名座號,難度,題號,主題,學生選擇,結果\n";
+        const rows = records
+          .map((r) =>
+            `"${r.timestamp}","${r.student}","${r.tier}","${r.questionId}","${r.topic}","${r.selectedOption}","${r.isCorrect ? "正確" : "錯誤"}"`
+          )
+          .join("\n");
+        const blob = new Blob([header + rows], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "單元5_溫度與熱_學生作答紀錄.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("exportJsonBtn").addEventListener("click", () => {
+        const records = loadRecords();
+        const blob = new Blob([JSON.stringify(records, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "unit5_records_backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("importJsonInput").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          try {
+            const parsed = JSON.parse(evt.target.result);
+            if (Array.isArray(parsed)) {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+              renderTeacherDashboard();
+              alert(`成功匯入 ${parsed.length} 筆作答紀錄！`);
+            }
+          } catch {
+            alert("JSON 格式不正確，匯入失敗。");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("clearRecordsBtn").addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        renderTeacherDashboard();
+      });
+
+      /* ========================
+         8. 初始化
+      ======================== */
+      updateHeatUI();
+      drawHeatCanvas();
+      updateScaleUI();
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>
