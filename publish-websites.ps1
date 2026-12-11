@@ -17,5 +17,6 @@ if ($status) {
 }
 
 Write-Host "Publishing websites/ to gh-pages..."
-git subtree push --prefix websites origin gh-pages
+$sha = git subtree split --prefix websites
+git push origin "${sha}:refs/heads/gh-pages" --force
 Write-Host "Done! GitHub Pages will update within 1-2 minutes."
