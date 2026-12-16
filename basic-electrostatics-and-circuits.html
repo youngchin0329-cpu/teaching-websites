@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>單元一：基本靜電現象與電路｜國中理化互動教學網站</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #0f4c81;
+      --primary-hover: #0a365c;
+      --accent: #ea580c;
+      --accent-soft: #fff7ed;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 19px;
+      line-height: 1.6;
+    }
+
+    /* 頂部導覽列 */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #0f4c81 100%);
+      color: #ffffff;
+      padding: 20px 28px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .title-group p {
+      margin: 4px 0 0;
+      font-size: 18px;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .score-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 19px;
+      font-weight: 700;
+      color: #fef08a;
+    }
+
+    .home-link {
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: background 0.15s;
+    }
+    .home-link:hover { background: rgba(255, 255, 255, 0.28); }
+
+    /* 主容器 */
+    main {
+      max-width: 1360px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 24px 28px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* 分頁按鈕 */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-size: 19px;
+      font-weight: 800;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      min-height: 48px;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { border-color: var(--primary); background: #eff6ff; }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 10px rgba(15, 76, 129, 0.25);
+    }
+
+    .tab-btn.tier-b.active { background: #15803d; border-color: #15803d; }
+    .tab-btn.tier-bpp.active { background: #d97706; border-color: #d97706; }
+    .tab-btn.tier-ap.active { background: #b91c1c; border-color: #b91c1c; }
+
+    /* 通用按鈕 */
+    .btn {
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 10px 18px;
+      min-height: 48px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.08s, background-color 0.15s, border-color 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-accent { background: var(--accent); color: #ffffff; }
+    .btn-accent:hover { background: #c2410c; }
+
+    .btn-teal { background: var(--teal); color: #ffffff; }
+    .btn-teal:hover { background: #0f766e; }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border-color: #94a3b8;
+    }
+    .btn-outline:hover { background: #f1f5f9; border-color: var(--primary); }
+    .btn-outline.selected {
+      background: #dbeafe;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-danger { background: var(--danger); color: #ffffff; }
+    .btn-danger:hover { background: #991b1b; }
+
+    /* 模擬實驗室格線 */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 430px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 1060px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+
+    .control-panel {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .val-badge {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 2px 12px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 12px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .btn-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-btn {
+      text-align: left;
+      justify-content: flex-start;
+      padding: 10px 14px;
+      font-size: 18px;
+    }
+
+    /* 畫布區 */
+    .visual-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .canvas-wrap {
+      background: #0f172a;
+      border-radius: 14px;
+      padding: 14px;
+      border: 3px solid #334155;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    canvas {
+      width: 100%;
+      max-width: 840px;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      background: #0b1220;
+    }
+
+    /* 數據與結果儀表板 */
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .readout-box {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .readout-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .readout-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .readout-sub {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .concept-banner {
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      border-left: 6px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #1e3a8a;
+    }
+
+    .concept-banner.warn {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      border-left-color: var(--danger);
+      color: #991b1b;
+    }
+
+    /* 題組測驗區 */
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+
+    .tier-desc {
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .q-card {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+    }
+
+    .q-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 14px;
+      line-height: 1.65;
+    }
+
+    .q-num {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 2px 12px;
+      border-radius: 8px;
+      margin-right: 10px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .q-diagram {
+      margin: 12px 0 16px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .data-table {
+      width: 100%;
+      max-width: 680px;
+      border-collapse: collapse;
+      margin: 12px auto 16px;
+      font-size: 18px;
+    }
+    .data-table th, .data-table td {
+      border: 2px solid #94a3b8;
+      padding: 8px 12px;
+      text-align: center;
+    }
+    .data-table th {
+      background: #e2e8f0;
+      font-weight: 800;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      font-family: inherit;
+      font-size: 19px;
+      font-weight: 600;
+      text-align: left;
+      padding: 14px 18px;
+      min-height: 52px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.12s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+    .opt-btn:disabled { cursor: default; }
+
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 800;
+    }
+    .opt-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7f1d1d;
+      font-weight: 800;
+    }
+
+    .q-feedback {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .status-tag {
+      font-size: 18px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 8px;
+    }
+    .status-tag.ok { background: var(--success-bg); color: var(--success); }
+    .status-tag.no { background: var(--danger-bg); color: var(--danger); }
+
+    .explain-box {
+      margin-top: 12px;
+      background: #fffbeb;
+      border: 2px solid #fcd34d;
+      border-left: 6px solid #d97706;
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 18px;
+      line-height: 1.7;
+      display: none;
+    }
+    .explain-box.open { display: block; }
+
+    /* 原生數學排版 */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.92em;
+      line-height: 1.15;
+    }
+    .frac > span:first-child {
+      border-bottom: 2px solid currentColor;
+      padding: 0 4px 1px;
+    }
+    .frac > span:last-child {
+      padding: 1px 4px 0;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="title-group">
+      <h1>⚡ 單元一：基本靜電現象與電路</h1>
+      <p>國中九年級理化｜教室大螢幕投影＆平板互動學習平台</p>
+    </div>
+    <div class="header-actions">
+      <div class="score-pill" id="globalScorePill">目前得分：0 / 15 題</div>
+      <a class="home-link" href="./index.html">← 回單元目錄</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 區塊一：互動模擬實驗室 -->
+  <section class="card" id="labSection">
+    <div class="section-header">
+      <h2>🔬 互動模擬實驗室</h2>
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" id="tabElectro" onclick="switchLab('electro')">⚡ 實驗一：靜電微觀與起電模擬</button>
+        <button class="tab-btn" id="tabCircuit" onclick="switchLab('circuit')">💡 實驗二：基本電路與串並聯模擬</button>
+      </div>
+    </div>
+
+    <!-- 實驗一：靜電微觀與起電 -->
+    <div id="electroLab" class="sim-grid">
+      <div class="control-panel">
+        <div class="control-group">
+          <div class="control-label">1. 選擇實驗模式</div>
+          <div class="btn-grid-3">
+            <button class="btn btn-outline selected" id="eModeFriction" onclick="setElectroMode('friction')">摩擦起電</button>
+            <button class="btn btn-outline" id="eModeInduction" onclick="setElectroMode('induction')">靜電感應</button>
+            <button class="btn btn-outline" id="eModeCharging" onclick="setElectroMode('charging')">感應/接觸</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">2. 選擇帶電體材料</div>
+          <div class="btn-grid-2">
+            <button class="btn btn-outline selected" id="rodGlass" onclick="setRodType('glass')">玻璃棒＋絲絹<br><small>(棒帶正電 ＋)</small></button>
+            <button class="btn btn-outline" id="rodPlastic" onclick="setRodType('plastic')">塑膠棒＋毛皮<br><small>(棒帶負電 －)</small></button>
+          </div>
+        </div>
+
+        <!-- 摩擦起電專屬控制 -->
+        <div class="control-group" id="ctrlFriction">
+          <div class="control-label">3. 進行摩擦拔河（電子轉移）</div>
+          <button class="btn btn-primary" onclick="doFrictionStep()">⚡ 摩擦一次（觀察電子搬家）</button>
+        </div>
+
+        <!-- 靜電感應專屬控制 -->
+        <div class="control-group hidden" id="ctrlInduction">
+          <div class="control-label">
+            <span>3. 帶電棒靠近金屬球／驗電器距離</span>
+            <span class="val-badge" id="distBadge">遠（未靠近）</span>
+          </div>
+          <input type="range" id="distSlider" min="0" max="100" value="15" oninput="updateDistance(this.value)" />
+          <div style="font-size:16px;color:#475569;">往右拉近帶電棒，觀察近端、遠端電荷與金屬箔張角變化</div>
+        </div>
+
+        <!-- 感應起電與接觸起電專屬控制 -->
+        <div class="control-group hidden" id="ctrlCharging">
+          <div class="control-label">3. 操作起電步驟（順序可測試！）</div>
+          <div class="step-list">
+            <button class="btn btn-outline step-btn" id="stepApproachBtn" onclick="toggleApproach()">① 將帶電棒靠近金屬球（不接觸）</button>
+            <button class="btn btn-outline step-btn" id="stepGroundBtn" onclick="toggleGround()">② 用手指輕觸金屬球（接地）</button>
+            <button class="btn btn-accent step-btn" onclick="doContactCharging()">⚡ 或：直接拿帶電棒「接觸」金屬球</button>
+          </div>
+          <div style="font-size:16px;color:#475569;">提示：試著比較「先移開手指再移開棒」vs.「先移開棒再移開手指」的差異！</div>
+        </div>
+
+        <hr style="border:none;border-top:2px solid #cbd5e1;margin:4px 0;">
+
+        <div class="btn-grid-2">
+          <button class="btn btn-teal" id="toggleElectroHideBtn" onclick="toggleElectroHide()">👁️ 隱藏電荷與結果</button>
+          <button class="btn btn-danger" onclick="resetElectro()">🔄 一鍵重置</button>
+        </div>
+      </div>
+
+      <div class="visual-stage">
+        <div class="canvas-wrap">
+          <canvas id="electroCanvas" width="840" height="440"></canvas>
+        </div>
+        <div class="readout-grid">
+          <div class="readout-box">
+            <div class="readout-title">目前實驗狀態</div>
+            <div class="readout-value" id="eStateText">準備就緒</div>
+            <div class="readout-sub" id="eParticleText">質子固定於原子核內，只有電子可移動</div>
+          </div>
+          <div class="readout-box">
+            <div class="readout-title">導體／物體淨電性</div>
+            <div class="readout-value" id="eChargeResult">電中性（0）</div>
+            <div class="readout-sub" id="eDetailResult">正負電荷數量相等</div>
+          </div>
+        </div>
+        <div class="concept-banner" id="eConceptBanner">
+          💡 課堂提問：請先觀察帶電體靠近前，金屬球內部的正負電荷如何分佈？按下操作後會發生什麼變化？
+        </div>
+      </div>
+    </div>
+
+    <!-- 實驗二：基本電路與串並聯 -->
+    <div id="circuitLab" class="sim-grid hidden">
+      <div class="control-panel">
+        <div class="control-group">
+          <div class="control-label">1. 選擇電路架構</div>
+          <div class="btn-grid-3">
+            <button class="btn btn-outline selected" id="cModeSingle" onclick="setCircuitMode('single')">單一迴路</button>
+            <button class="btn btn-outline" id="cModeSeries" onclick="setCircuitMode('series')">串聯雙燈</button>
+            <button class="btn btn-outline" id="cModeParallel" onclick="setCircuitMode('parallel')">並聯雙燈</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <span>2. 電池電壓（<i>V</i>）</span>
+            <span class="val-badge" id="vBadge">6.0 V</span>
+          </div>
+          <input type="range" id="vSlider" min="1.5" max="12" step="1.5" value="6" oninput="updateCircuitParams()" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <span>3. 燈泡 L<sub>1</sub> 電阻（<i>R</i><sub>1</sub>）</span>
+            <span class="val-badge" id="r1Badge">4 Ω</span>
+          </div>
+          <input type="range" id="r1Slider" min="2" max="12" step="2" value="4" oninput="updateCircuitParams()" />
+        </div>
+
+        <div class="control-group hidden" id="r2Group">
+          <div class="control-label">
+            <span>4. 燈泡 L<sub>2</sub> 電阻（<i>R</i><sub>2</sub>）</span>
+            <span class="val-badge" id="r2Badge">4 Ω</span>
+          </div>
+          <input type="range" id="r2Slider" min="2" max="12" step="2" value="4" oninput="updateCircuitParams()" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">開關與故障模擬</div>
+          <div class="btn-grid-2">
+            <button class="btn btn-primary" id="mainSwitchBtn" onclick="toggleMainSwitch()">🔌 主開關：閉合（通路）</button>
+            <button class="btn btn-outline hidden" id="shortBtn" onclick="toggleShort()">⚡ 並接短路導線：關</button>
+            <button class="btn btn-outline hidden" id="removeL2Btn" onclick="toggleRemoveL2()">💡 旋下 L<sub>2</sub> 燈泡：裝上</button>
+          </div>
+          <div class="btn-grid-2 hidden" id="branchSwitchRow" style="margin-top:6px;">
+            <button class="btn btn-outline selected" id="s1Btn" onclick="toggleBranch('s1')">支路開關 S<sub>1</sub>：閉合</button>
+            <button class="btn btn-outline selected" id="s2Btn" onclick="toggleBranch('s2')">支路開關 S<sub>2</sub>：閉合</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">粒子流動顯示模式</div>
+          <div class="btn-grid-2">
+            <button class="btn btn-outline selected" id="flowElectron" onclick="setFlowType('electron')">🔵 電子流（負→正）</button>
+            <button class="btn btn-outline" id="flowConventional" onclick="setFlowType('conventional')">🟠 傳統電流（正→負）</button>
+          </div>
+        </div>
+
+        <hr style="border:none;border-top:2px solid #cbd5e1;margin:4px 0;">
+
+        <div class="btn-grid-2">
+          <button class="btn btn-teal" id="toggleCircuitHideBtn" onclick="toggleCircuitHide()">👁️ 隱藏電表與結果</button>
+          <button class="btn btn-danger" onclick="resetCircuit()">🔄 一鍵重置</button>
+        </div>
+      </div>
+
+      <div class="visual-stage">
+        <div class="canvas-wrap">
+          <canvas id="circuitCanvas" width="840" height="440"></canvas>
+        </div>
+        <div class="readout-grid">
+          <div class="readout-box">
+            <div class="readout-title">主幹安培計讀數（<i>I</i><sub>總</sub>）</div>
+            <div class="readout-value" id="cTotalI">1.50 A</div>
+            <div class="readout-sub" id="cTotalR">總電阻：4.0 Ω</div>
+          </div>
+          <div class="readout-box">
+            <div class="readout-title">燈泡 L<sub>1</sub> 電壓與電流</div>
+            <div class="readout-value" id="cL1Val">6.0 V ｜ 1.50 A</div>
+            <div class="readout-sub" id="cL1State">發光中</div>
+          </div>
+          <div class="readout-box hidden" id="cL2Box">
+            <div class="readout-title">燈泡 L<sub>2</sub> 電壓與電流</div>
+            <div class="readout-value" id="cL2Val">0.0 V ｜ 0.00 A</div>
+            <div class="readout-sub" id="cL2State">—</div>
+          </div>
+        </div>
+        <div class="concept-banner" id="cConceptBanner">
+          💡 歐姆定律：V = I × R。調高電壓或降低電阻，觀察粒子移動速度與燈泡亮度的變化！
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 區塊二：分級闖關題組區 -->
+  <section class="card" id="quizSection">
+    <div class="section-header">
+      <h2>🎯 分級闖關測驗區（15 題全新命題）</h2>
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn tier-b active" id="tabTierB" onclick="switchTier('B')">🟢 基礎過關（B）</button>
+        <button class="tab-btn tier-bpp" id="tabTierBpp" onclick="switchTier('Bpp')">🟠 進階應用（B++）</button>
+        <button class="tab-btn tier-ap" id="tabTierAp" onclick="switchTier('Ap')">🔴 精熟挑戰（A+）</button>
+      </div>
+    </div>
+
+    <div class="quiz-toolbar">
+      <div class="tier-desc" id="tierDesc">🟢 基礎過關（會考 B 程度）：聚焦基本靜電微觀、電路三態、電表使用與單一歐姆定律計算。</div>
+      <div style="display:flex;gap:12px;align-items:center;">
+        <span style="font-weight:800;font-size:19px;" id="tierScoreText">本區得分：0 / 5</span>
+        <button class="btn btn-outline" onclick="resetCurrentTier()">🔄 本區重新作答</button>
+      </div>
+    </div>
+
+    <div class="quiz-list" id="quizList"></div>
+  </section>
+</main>
+
+<script>
+// =========================================================
+// 1. 分頁切換（實驗室 ＆ 測驗分級）
+// =========================================================
+function switchLab(lab) {
+  document.getElementById('tabElectro').classList.toggle('active', lab === 'electro');
+  document.getElementById('tabCircuit').classList.toggle('active', lab === 'circuit');
+  document.getElementById('electroLab').classList.toggle('hidden', lab !== 'electro');
+  document.getElementById('circuitLab').classList.toggle('hidden', lab !== 'circuit');
+}
+
+// =========================================================
+// 2. 實驗一：靜電微觀與起電模擬（Canvas）
+// =========================================================
+const eCanvas = document.getElementById('electroCanvas');
+const eCtx = eCanvas.getContext('2d');
+
+const electroState = {
+  mode: 'friction',     // 'friction' | 'induction' | 'charging'
+  rod: 'glass',         // 'glass' (+), 'plastic' (-)
+  hideInfo: false,
+  // 摩擦起電
+  frictionCount: 0,     // 0 ~ 4
+  // 靜電感應
+  distancePct: 15,      // 0(遠) ~ 100(極近)
+  // 感應起電 / 接觸起電
+  approached: false,
+  grounded: false,
+  ballNetCharge: 0,     // -4 ~ +4 (0為電中性)
+  contacted: false,
+  mistakeMsg: ''
+};
+
+function setElectroMode(mode) {
+  electroState.mode = mode;
+  document.getElementById('eModeFriction').classList.toggle('selected', mode === 'friction');
+  document.getElementById('eModeInduction').classList.toggle('selected', mode === 'induction');
+  document.getElementById('eModeCharging').classList.toggle('selected', mode === 'charging');
+
+  document.getElementById('ctrlFriction').classList.toggle('hidden', mode !== 'friction');
+  document.getElementById('ctrlInduction').classList.toggle('hidden', mode !== 'induction');
+  document.getElementById('ctrlCharging').classList.toggle('hidden', mode !== 'charging');
+  resetElectro();
+}
+
+function setRodType(rod) {
+  electroState.rod = rod;
+  document.getElementById('rodGlass').classList.toggle('selected', rod === 'glass');
+  document.getElementById('rodPlastic').classList.toggle('selected', rod === 'plastic');
+  resetElectro();
+}
+
+function doFrictionStep() {
+  if (electroState.frictionCount < 4) {
+    electroState.frictionCount++;
+  }
+  updateElectroReadout();
+}
+
+function updateDistance(val) {
+  electroState.distancePct = Number(val);
+  const badge = document.getElementById('distBadge');
+  if (val < 30) badge.textContent = '遠（未感應）';
+  else if (val < 70) badge.textContent = '中等距離';
+  else badge.textContent = '極近（強烈感應）';
+  updateElectroReadout();
+}
+
+function toggleApproach() {
+  electroState.contacted = false;
+  electroState.mistakeMsg = '';
+  const wasApproached = electroState.approached;
+  electroState.approached = !wasApproached;
+
+  // 若在「仍接地」的狀態下移開帶電棒 -> 電子回流，恢復電中性！
+  if (wasApproached && !electroState.approached && electroState.grounded) {
+    electroState.ballNetCharge = 0;
+    electroState.mistakeMsg = '⚠️ 順序顛倒！未先移開手指就移開帶電棒，電子經由手指流回原本位置，金屬球恢復電中性！';
+  }
+  // 若靠近時原本就接地，立即產生電荷流動
+  if (electroState.approached && electroState.grounded) {
+    electroState.ballNetCharge = electroState.rod === 'glass' ? -4 : 4;
+  }
+  updateChargingButtons();
+  updateElectroReadout();
+}
+
+function toggleGround() {
+  electroState.contacted = false;
+  electroState.mistakeMsg = '';
+  electroState.grounded = !electroState.grounded;
+  if (electroState.grounded && electroState.approached) {
+    electroState.ballNetCharge = electroState.rod === 'glass' ? -4 : 4;
+  } else if (electroState.grounded && !electroState.approached) {
+    electroState.ballNetCharge = 0;
+  }
+  updateChargingButtons();
+  updateElectroReadout();
+}
+
+function doContactCharging() {
+  electroState.approached = true;
+  electroState.grounded = false;
+  electroState.contacted = true;
+  electroState.mistakeMsg = '';
+  electroState.ballNetCharge = electroState.rod === 'glass' ? 4 : -4;
+  updateChargingButtons();
+  updateElectroReadout();
+}
+
+function updateChargingButtons() {
+  const b1 = document.getElementById('stepApproachBtn');
+  const b2 = document.getElementById('stepGroundBtn');
+  b1.classList.toggle('selected', electroState.approached);
+  b1.textContent = electroState.approached
+    ? '① 帶電棒已靠近（點此移開帶電棒）'
+    : '① 將帶電棒靠近金屬球（不接觸）';
+  b2.classList.toggle('selected', electroState.grounded);
+  b2.textContent = electroState.grounded
+    ? '② 手指已接地（點此移開手指）'
+    : '② 用手指輕觸金屬球（接地）';
+}
+
+function toggleElectroHide() {
+  electroState.hideInfo = !electroState.hideInfo;
+  const btn = document.getElementById('toggleElectroHideBtn');
+  btn.textContent = electroState.hideInfo ? '👁️ 顯示電荷與結果' : '👁️ 隱藏電荷與結果';
+  btn.classList.toggle('btn-accent', electroState.hideInfo);
+  btn.classList.toggle('btn-teal', !electroState.hideInfo);
+  updateElectroReadout();
+}
+
+function resetElectro() {
+  electroState.frictionCount = 0;
+  electroState.distancePct = 15;
+  electroState.approached = false;
+  electroState.grounded = false;
+  electroState.ballNetCharge = 0;
+  electroState.contacted = false;
+  electroState.mistakeMsg = '';
+  const slider = document.getElementById('distSlider');
+  if (slider) slider.value = 15;
+  document.getElementById('distBadge').textContent = '遠（未靠近）';
+  updateChargingButtons();
+  updateElectroReadout();
+}
+
+function updateElectroReadout() {
+  const sText = document.getElementById('eStateText');
+  const pText = document.getElementById('eParticleText');
+  const cRes = document.getElementById('eChargeResult');
+  const dRes = document.getElementById('eDetailResult');
+  const banner = document.getElementById('eConceptBanner');
+  banner.classList.remove('warn');
+
+  if (electroState.hideInfo) {
+    sText.textContent = '課堂提問預測中...';
+    pText.textContent = '（電荷符號與結果已暫時隱藏）';
+    cRes.textContent = '？？？';
+    dRes.textContent = '請學生先預測並說明原因，再點擊「顯示電荷與結果」';
+    banner.textContent = '👁️ 提問模式開啟中：請同學預測此狀態下電子往哪邊移動？物體最終帶正電還是負電？';
+    return;
+  }
+
+  const rodIsGlass = electroState.rod === 'glass';
+  const rodName = rodIsGlass ? '玻璃棒' : '塑膠棒';
+  const clothName = rodIsGlass ? '絲絹' : '毛皮';
+
+  if (electroState.mode === 'friction') {
+    const n = electroState.frictionCount;
+    sText.textContent = n === 0 ? '尚未摩擦（電中性）' : `已摩擦 ${n} 次（轉移 ${n} 單位電子）`;
+    pText.textContent = n === 0 ? '雙方質子數 ＝ 電子數' : (rodIsGlass ? '電子由玻璃棒 → 移向絲絹' : '電子由毛皮 → 移向塑膠棒');
+    if (n === 0) {
+      cRes.textContent = '皆為電中性（0）';
+      dRes.textContent = '總電量為 0，等待摩擦起電';
+    } else {
+      cRes.textContent = rodIsGlass ? `${rodName} ＋${n} ｜ ${clothName} －${n}` : `${rodName} －${n} ｜ ${clothName} ＋${n}`;
+      dRes.textContent = '電荷守恆：正負電量等量異性，總和仍為 0';
+    }
+    banner.textContent = `💡 摩擦起電：束縛電子能力較強者搶走電子！${rodIsGlass ? '絲絹搶走玻璃棒的電子，玻璃棒因缺電子帶正電。' : '塑膠棒搶走毛皮的電子，塑膠棒因多電子帶負電。'}`;
+  } else if (electroState.mode === 'induction') {
+    const d = electroState.distancePct;
+    const induced = d >= 30;
+    sText.textContent = induced ? `${rodName}靠近（發生靜電感應）` : `${rodName}距離較遠（未明顯感應）`;
+    pText.textContent = induced ? (rodIsGlass ? '自由電子被吸引移向近端' : '自由電子被排斥推向遠端') : '金屬球與驗電器電荷均勻分佈';
+    cRes.textContent = '金屬導體整體仍為電中性（0）';
+    dRes.textContent = induced ? (rodIsGlass ? '近端感應負電（－）、遠端／金屬箔感應正電（＋）' : '近端感應正電（＋）、遠端／金屬箔感應負電（－）') : '尚未發生明顯電荷分離';
+    banner.textContent = '💡 靜電感應（不接觸、不接地）：只有導體內部自由電子發生重新分佈，近端異性、遠端同性，金屬箔因帶同性電互斥張開！';
+  } else {
+    if (electroState.mistakeMsg) {
+      sText.textContent = '步驟錯誤：電子已回流';
+      pText.textContent = '地面電子經手指流回，恢復電中性';
+      cRes.textContent = '金屬球：電中性（0）';
+      dRes.textContent = '必須「先斷開接地，再移開帶電棒」才會留住電荷';
+      banner.textContent = electroState.mistakeMsg;
+      banner.classList.add('warn');
+    } else if (electroState.contacted) {
+      sText.textContent = '接觸起電完成';
+      pText.textContent = rodIsGlass ? '金屬球電子轉移至帶正電玻璃棒' : '帶負電塑膠棒電子直接轉移至金屬球';
+      cRes.textContent = rodIsGlass ? '金屬球帶正電（＋）' : '金屬球帶負電（－）';
+      dRes.textContent = '接觸起電：金屬球最終帶與原帶電體「同性」的電荷';
+      banner.textContent = '💡 接觸起電：帶電體直接接觸中性金屬球，使金屬球獲得與帶電體相同的電性！';
+    } else if (electroState.approached && electroState.grounded) {
+      sText.textContent = '步驟②：帶電棒靠近＋手指接地中';
+      pText.textContent = rodIsGlass ? '地面電子經手指流入金屬球' : '金屬球遠端電子被排斥經手指流入地面';
+      cRes.textContent = rodIsGlass ? '金屬球累積淨負電（－）' : '金屬球累積淨正電（＋）';
+      dRes.textContent = '關鍵下一步：請「先移開手指」，再移開帶電棒！';
+      banner.textContent = '💡 接地瞬間：只有電子會經由人體流向地面或從地面流入金屬球，質子絕對不會移動！';
+    } else if (!electroState.approached && !electroState.grounded && electroState.ballNetCharge !== 0) {
+      const pos = electroState.ballNetCharge > 0;
+      sText.textContent = '感應起電四步驟完成！';
+      pText.textContent = '電荷均勻分佈於金屬球表面';
+      cRes.textContent = pos ? '金屬球帶正電（＋）' : '金屬球帶負電（－）';
+      dRes.textContent = '感應起電成功：金屬球帶與原帶電體「異性」的電荷';
+      banner.textContent = '✅ 成功！口訣：「感應起電，異性相吸」，正確順序為：靠近 → 接地 → 先移手指 → 再移帶電棒。';
+    } else if (electroState.approached && !electroState.grounded && electroState.ballNetCharge === 0) {
+      sText.textContent = '步驟①：帶電棒靠近（靜電感應）';
+      pText.textContent = '近端異性、遠端同性，整體仍電中性';
+      cRes.textContent = '金屬球：電中性（0）';
+      dRes.textContent = '請點選「② 用手指輕觸金屬球（接地）」';
+      banner.textContent = '💡 目前尚未接地，金屬球整體正負電荷總數仍相等。';
+    } else {
+      sText.textContent = '初始狀態（電中性）';
+      pText.textContent = '質子數 ＝ 電子數';
+      cRes.textContent = '金屬球：電中性（0）';
+      dRes.textContent = '請依序點選步驟按鈕進行感應起電或接觸起電';
+      banner.textContent = '💡 課堂實驗：請操作「感應起電四步驟」或「接觸起電」，觀察電子流向與最終電性。';
+    }
+  }
+}
+
+function drawChargeBadge(ctx, x, y, sign, r = 11) {
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fillStyle = sign === '+' ? '#ef4444' : '#38bdf8';
+  ctx.fill();
+  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = '#ffffff';
+  ctx.stroke();
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 16px Microsoft JhengHei, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(sign === '+' ? '＋' : '－', x, y + 0.5);
+}
+
+function renderElectroCanvas() {
+  const ctx = eCtx;
+  const W = eCanvas.width, H = eCanvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  // 背景格線
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.1)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += 40) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  for (let y = 0; y < H; y += 40) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+
+  const rodIsGlass = electroState.rod === 'glass';
+  const hide = electroState.hideInfo;
+
+  if (electroState.mode === 'friction') {
+    const n = electroState.frictionCount;
+    // 左側：毛皮或絲絹
+    ctx.fillStyle = rodIsGlass ? '#7c3aed' : '#b45309';
+    ctx.beginPath();
+    ctx.roundRect(90, 120, 220, 200, 24);
+    ctx.fill();
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 22px Microsoft JhengHei';
+    ctx.textAlign = 'center';
+    ctx.fillText(rodIsGlass ? '絲絹（束縛電子較強）' : '毛皮（束縛電子較弱）', 200, 92);
+
+    // 右側：玻璃棒或塑膠棒
+    ctx.fillStyle = rodIsGlass ? '#0ea5e9' : '#475569';
+    ctx.beginPath();
+    ctx.roundRect(510, 145, 240, 150, 24);
+    ctx.fill();
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(rodIsGlass ? '玻璃棒（束縛電子較弱）' : '塑膠棒（束縛電子較強）', 630, 92);
+
+    // 畫電荷（各固定 4 個質子，電子會轉移）
+    const leftElectrons = rodIsGlass ? (4 + n) : (4 - n);
+    const rightElectrons = rodIsGlass ? (4 - n) : (4 + n);
+
+    for (let i = 0; i < 4; i++) {
+      drawChargeBadge(ctx, 135 + i * 42, 175, '+', 13);
+      drawChargeBadge(ctx, 555 + i * 45, 185, '+', 13);
+    }
+
+    if (!hide) {
+      for (let i = 0; i < leftElectrons; i++) {
+        const row = Math.floor(i / 4);
+        const col = i % 4;
+        drawChargeBadge(ctx, 135 + col * 42, 235 + row * 38, '-', 13);
+      }
+      for (let i = 0; i < rightElectrons; i++) {
+        const row = Math.floor(i / 4);
+        const col = i % 4;
+        drawChargeBadge(ctx, 555 + col * 45, 245 + row * 34, '-', 13);
+      }
+
+      if (n > 0) {
+        ctx.fillStyle = '#fde047';
+        ctx.font = 'bold 20px Microsoft JhengHei';
+        const arrowText = rodIsGlass ? '◀── 電子（－）轉移 ──' : '── 電子（－）轉移 ──▶';
+        ctx.fillText(arrowText, 410, 220);
+      }
+    } else {
+      ctx.fillStyle = '#fde047';
+      ctx.font = 'bold 22px Microsoft JhengHei';
+      ctx.fillText('電子與電性結果已隱藏', 420, 385);
+    }
+  } else if (electroState.mode === 'induction') {
+    const d = electroState.distancePct;
+    const rodX = 70 + (d / 100) * 185; // 靠近金屬球
+
+    // 畫帶電棒
+    ctx.fillStyle = rodIsGlass ? '#0284c7' : '#334155';
+    ctx.beginPath();
+    ctx.roundRect(rodX, 145, 170, 56, 20);
+    ctx.fill();
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 18px Microsoft JhengHei';
+    ctx.textAlign = 'center';
+    ctx.fillText(rodIsGlass ? '帶正電玻璃棒' : '帶負電塑膠棒', rodX + 85, 125);
+    for (let i = 0; i < 4; i++) {
+      drawChargeBadge(ctx, rodX + 30 + i * 36, 173, rodIsGlass ? '+' : '-', 11);
+    }
+
+    // 畫金屬箔驗電器（上方金屬盤＋金屬桿＋絕緣瓶＋下方兩片金屬箔）
+    const cx = 610;
+    // 玻璃瓶外框
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(cx - 85, 210, 170, 180, 26);
+    ctx.stroke();
+
+    // 金屬桿
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.moveTo(cx, 175);
+    ctx.lineTo(cx, 315);
+    ctx.stroke();
+
+    // 頂部金屬球／金屬盤
+    ctx.fillStyle = '#94a3b8';
+    ctx.beginPath();
+    ctx.arc(cx, 173, 54, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#f8fafc';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // 金屬箔張角隨距離變化
+    const induced = d >= 30;
+    const angle = induced ? ((d - 20) / 80) * 0.58 : 0.04;
+    const foilLen = 62;
+    ctx.strokeStyle = '#facc15';
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    // 左箔
+    ctx.beginPath();
+    ctx.moveTo(cx, 315);
+    ctx.lineTo(cx - Math.sin(angle) * foilLen, 315 + Math.cos(angle) * foilLen);
+    ctx.stroke();
+    // 右箔
+    ctx.beginPath();
+    ctx.moveTo(cx, 315);
+    ctx.lineTo(cx + Math.sin(angle) * foilLen, 315 + Math.cos(angle) * foilLen);
+    ctx.stroke();
+
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = 'bold 18px Microsoft JhengHei';
+    ctx.fillText('金屬箔驗電器（原本電中性）', cx, 420);
+
+    if (!hide) {
+      const nearSign = rodIsGlass ? '-' : '+';
+      const farSign = rodIsGlass ? '+' : '-';
+      if (induced) {
+        // 近端異性、遠端（金屬箔）同性
+        drawChargeBadge(ctx, cx - 30, 155, nearSign, 11);
+        drawChargeBadge(ctx, cx - 30, 190, nearSign, 11);
+        drawChargeBadge(ctx, cx - Math.sin(angle) * 44 - 16, 355, farSign, 10);
+        drawChargeBadge(ctx, cx + Math.sin(angle) * 44 + 16, 355, farSign, 10);
+        ctx.fillStyle = '#fde047';
+        ctx.font = 'bold 17px Microsoft JhengHei';
+        ctx.fillText(`近端：${nearSign === '+' ? '正電' : '負電'}`, cx - 80, 100);
+        ctx.fillText(`遠端金屬箔：${farSign === '+' ? '正電' : '負電'}（同性相斥張開）`, cx, 290);
+      } else {
+        drawChargeBadge(ctx, cx - 22, 160, '+', 10);
+        drawChargeBadge(ctx, cx + 22, 160, '-', 10);
+        drawChargeBadge(ctx, cx - 22, 188, '-', 10);
+        drawChargeBadge(ctx, cx + 22, 188, '+', 10);
+      }
+    }
+  } else {
+    // 感應起電四步驟 & 接觸起電
+    const rodX = electroState.contacted ? 335 : (electroState.approached ? 215 : 60);
+
+    // 畫帶電棒
+    ctx.fillStyle = rodIsGlass ? '#0284c7' : '#334155';
+    ctx.beginPath();
+    ctx.roundRect(rodX, 165, 175, 56, 20);
+    ctx.fill();
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 18px Microsoft JhengHei';
+    ctx.textAlign = 'center';
+    ctx.fillText(rodIsGlass ? '帶正電玻璃棒' : '帶負電塑膠棒', rodX + 87, 145);
+    for (let i = 0; i < 4; i++) {
+      drawChargeBadge(ctx, rodX + 30 + i * 38, 193, rodIsGlass ? '+' : '-', 11);
+    }
+
+    // 絕緣支架與金屬球
+    const bx = 590, by = 195, br = 82;
+    ctx.fillStyle = '#475569';
+    ctx.fillRect(bx - 12, by + br - 4, 24, 110);
+    ctx.fillRect(bx - 65, by + br + 96, 130, 16);
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.beginPath();
+    ctx.arc(bx, by, br, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#f8fafc';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = 'bold 18px Microsoft JhengHei';
+    ctx.fillText('絕緣支架金屬球', bx, 412);
+
+    // 畫接地手指
+    if (electroState.grounded) {
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(bx + br, by);
+      ctx.lineTo(bx + br + 55, by);
+      ctx.lineTo(bx + br + 55, by + 115);
+      ctx.stroke();
+      // 接地符號
+      for (let k = 0; k < 3; k++) {
+        ctx.beginPath();
+        ctx.moveTo(bx + br + 35 + k * 7, by + 115 + k * 10);
+        ctx.lineTo(bx + br + 75 - k * 7, by + 115 + k * 10);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#fde047';
+      ctx.font = 'bold 17px Microsoft JhengHei';
+      ctx.fillText('手指接地', bx + br + 55, by - 18);
+    }
+
+    if (!hide) {
+      if (electroState.ballNetCharge === 0) {
+        if (electroState.approached && !electroState.grounded) {
+          const nearSign = rodIsGlass ? '-' : '+';
+          const farSign = rodIsGlass ? '+' : '-';
+          for (let i = 0; i < 3; i++) {
+            drawChargeBadge(ctx, bx - 46, by - 36 + i * 36, nearSign, 11);
+            drawChargeBadge(ctx, bx + 46, by - 36 + i * 36, farSign, 11);
+          }
+        } else {
+          drawChargeBadge(ctx, bx - 28, by - 25, '+', 11);
+          drawChargeBadge(ctx, bx + 28, by - 25, '-', 11);
+          drawChargeBadge(ctx, bx - 28, by + 25, '-', 11);
+          drawChargeBadge(ctx, bx + 28, by + 25, '+', 11);
+        }
+      } else {
+        const sign = electroState.ballNetCharge > 0 ? '+' : '-';
+        const coords = [[-40,-28],[40,-28],[-40,28],[40,28],[0,-50],[0,50]];
+        coords.forEach(([dx, dy]) => drawChargeBadge(ctx, bx + dx, by + dy, sign, 11));
+        if (electroState.grounded && electroState.approached) {
+          ctx.fillStyle = '#fde047';
+          ctx.font = 'bold 17px Microsoft JhengHei';
+          ctx.fillText(rodIsGlass ? '▲ 電子由地面流入' : '▼ 電子流向地面', bx + br + 65, by + 55);
+        }
+      }
+    }
+  }
+}
+
+// =========================================================
+// 3. 實驗二：基本電路與串並聯模擬（Canvas 粒子動畫）
+// =========================================================
+const cCanvas = document.getElementById('circuitCanvas');
+const cCtx = cCanvas.getContext('2d');
+
+const circuitState = {
+  mode: 'single',       // 'single' | 'series' | 'parallel'
+  voltage: 6.0,
+  r1: 4,
+  r2: 4,
+  mainClosed: true,
+  shorted: false,
+  l2Removed: false,
+  s1Closed: true,
+  s2Closed: true,
+  flowType: 'electron', // 'electron' | 'conventional'
+  hideInfo: false,
+  phase: 0
+};
+
+function setCircuitMode(mode) {
+  circuitState.mode = mode;
+  document.getElementById('cModeSingle').classList.toggle('selected', mode === 'single');
+  document.getElementById('cModeSeries').classList.toggle('selected', mode === 'series');
+  document.getElementById('cModeParallel').classList.toggle('selected', mode === 'parallel');
+
+  document.getElementById('r2Group').classList.toggle('hidden', mode === 'single');
+  document.getElementById('cL2Box').classList.toggle('hidden', mode === 'single');
+  document.getElementById('shortBtn').classList.toggle('hidden', mode !== 'single');
+  document.getElementById('removeL2Btn').classList.toggle('hidden', mode === 'single');
+  document.getElementById('branchSwitchRow').classList.toggle('hidden', mode !== 'parallel');
+
+  resetCircuit();
+}
+
+function updateCircuitParams() {
+  circuitState.voltage = Number(document.getElementById('vSlider').value);
+  circuitState.r1 = Number(document.getElementById('r1Slider').value);
+  circuitState.r2 = Number(document.getElementById('r2Slider').value);
+
+  document.getElementById('vBadge').textContent = `${circuitState.voltage.toFixed(1)} V`;
+  document.getElementById('r1Badge').textContent = `${circuitState.r1} Ω`;
+  document.getElementById('r2Badge').textContent = `${circuitState.r2} Ω`;
+  updateCircuitReadout();
+}
+
+function toggleMainSwitch() {
+  circuitState.mainClosed = !circuitState.mainClosed;
+  const btn = document.getElementById('mainSwitchBtn');
+  btn.textContent = circuitState.mainClosed ? '🔌 主開關：閉合（通路）' : '🔌 主開關：打開（斷路）';
+  btn.classList.toggle('btn-primary', circuitState.mainClosed);
+  btn.classList.toggle('btn-outline', !circuitState.mainClosed);
+  updateCircuitReadout();
+}
+
+function toggleShort() {
+  circuitState.shorted = !circuitState.shorted;
+  const btn = document.getElementById('shortBtn');
+  btn.textContent = circuitState.shorted ? '⚠️ 短路導線：已接通！' : '⚡ 並接短路導線：關';
+  btn.classList.toggle('btn-danger', circuitState.shorted);
+  btn.classList.toggle('btn-outline', !circuitState.shorted);
+  updateCircuitReadout();
+}
+
+function toggleRemoveL2() {
+  circuitState.l2Removed = !circuitState.l2Removed;
+  const btn = document.getElementById('removeL2Btn');
+  btn.textContent = circuitState.l2Removed ? '💡 旋下 L2 燈泡：已旋下' : '💡 旋下 L2 燈泡：裝上';
+  btn.classList.toggle('selected', circuitState.l2Removed);
+  updateCircuitReadout();
+}
+
+function toggleBranch(branch) {
+  if (branch === 's1') circuitState.s1Closed = !circuitState.s1Closed;
+  else circuitState.s2Closed = !circuitState.s2Closed;
+  const b1 = document.getElementById('s1Btn');
+  const b2 = document.getElementById('s2Btn');
+  b1.classList.toggle('selected', circuitState.s1Closed);
+  b1.textContent = circuitState.s1Closed ? '支路開關 S1：閉合' : '支路開關 S1：打開';
+  b2.classList.toggle('selected', circuitState.s2Closed);
+  b2.textContent = circuitState.s2Closed ? '支路開關 S2：閉合' : '支路開關 S2：打開';
+  updateCircuitReadout();
+}
+
+function setFlowType(type) {
+  circuitState.flowType = type;
+  document.getElementById('flowElectron').classList.toggle('selected', type === 'electron');
+  document.getElementById('flowConventional').classList.toggle('selected', type === 'conventional');
+}
+
+function toggleCircuitHide() {
+  circuitState.hideInfo = !circuitState.hideInfo;
+  const btn = document.getElementById('toggleCircuitHideBtn');
+  btn.textContent = circuitState.hideInfo ? '👁️ 顯示電表與結果' : '👁️ 隱藏電表與結果';
+  btn.classList.toggle('btn-accent', circuitState.hideInfo);
+  btn.classList.toggle('btn-teal', !circuitState.hideInfo);
+  updateCircuitReadout();
+}
+
+function resetCircuit() {
+  circuitState.voltage = 6.0;
+  circuitState.r1 = 4;
+  circuitState.r2 = 4;
+  circuitState.mainClosed = true;
+  circuitState.shorted = false;
+  circuitState.l2Removed = false;
+  circuitState.s1Closed = true;
+  circuitState.s2Closed = true;
+  document.getElementById('vSlider').value = 6;
+  document.getElementById('r1Slider').value = 4;
+  document.getElementById('r2Slider').value = 4;
+
+  document.getElementById('mainSwitchBtn').textContent = '🔌 主開關：閉合（通路）';
+  document.getElementById('mainSwitchBtn').classList.add('btn-primary');
+  document.getElementById('mainSwitchBtn').classList.remove('btn-outline');
+
+  document.getElementById('shortBtn').textContent = '⚡ 並接短路導線：關';
+  document.getElementById('shortBtn').classList.remove('btn-danger');
+  document.getElementById('shortBtn').classList.add('btn-outline');
+
+  document.getElementById('removeL2Btn').textContent = '💡 旋下 L2 燈泡：裝上';
+  document.getElementById('removeL2Btn').classList.remove('selected');
+
+  document.getElementById('s1Btn').classList.add('selected');
+  document.getElementById('s1Btn').textContent = '支路開關 S1：閉合';
+  document.getElementById('s2Btn').classList.add('selected');
+  document.getElementById('s2Btn').textContent = '支路開關 S2：閉合';
+
+  updateCircuitParams();
+}
+
+function calcCircuitPhysics() {
+  const V = circuitState.voltage;
+  const R1 = circuitState.r1;
+  const R2 = circuitState.r2;
+
+  if (!circuitState.mainClosed) {
+    return { status: 'open', iTotal: 0, rTotal: '∞（斷路）', v1: 0, i1: 0, v2: 0, i2: 0 };
+  }
+
+  if (circuitState.mode === 'single') {
+    if (circuitState.shorted) {
+      return { status: 'short', iTotal: 99.9, rTotal: '極小（短路！）', v1: 0, i1: 0, v2: 0, i2: 0 };
+    }
+    const i = V / R1;
+    return { status: 'ok', iTotal: i, rTotal: `${R1.toFixed(1)} Ω`, v1: V, i1: i, v2: 0, i2: 0 };
+  }
+
+  if (circuitState.mode === 'series') {
+    if (circuitState.l2Removed) {
+      return { status: 'open', iTotal: 0, rTotal: '∞（連鎖斷路）', v1: 0, i1: 0, v2: 0, i2: 0 };
+    }
+    const rTot = R1 + R2;
+    const i = V / rTot;
+    return { status: 'ok', iTotal: i, rTotal: `${rTot.toFixed(1)} Ω`, v1: i * R1, i1: i, v2: i * R2, i2: i };
+  }
+
+  // parallel
+  const s1On = circuitState.s1Closed;
+  const s2On = circuitState.s2Closed && !circuitState.l2Removed;
+  const i1 = s1On ? V / R1 : 0;
+  const i2 = s2On ? V / R2 : 0;
+  const iTot = i1 + i2;
+  if (iTot === 0) {
+    return { status: 'open', iTotal: 0, rTotal: '∞（支路全斷）', v1: 0, i1: 0, v2: 0, i2: 0 };
+  }
+  const rTot = V / iTot;
+  return {
+    status: 'ok',
+    iTotal: iTot,
+    rTotal: `${rTot.toFixed(2)} Ω`,
+    v1: s1On ? V : 0,
+    i1,
+    v2: s2On ? V : 0,
+    i2
+  };
+}
+
+function updateCircuitReadout() {
+  const phy = calcCircuitPhysics();
+  const cTotalI = document.getElementById('cTotalI');
+  const cTotalR = document.getElementById('cTotalR');
+  const cL1Val = document.getElementById('cL1Val');
+  const cL1State = document.getElementById('cL1State');
+  const cL2Val = document.getElementById('cL2Val');
+  const cL2State = document.getElementById('cL2State');
+  const banner = document.getElementById('cConceptBanner');
+  banner.classList.remove('warn');
+
+  if (circuitState.hideInfo) {
+    cTotalI.textContent = '？ A';
+    cTotalR.textContent = '總電阻：？ Ω';
+    cL1Val.textContent = '？ V ｜ ？ A';
+    cL1State.textContent = '（預測模式中）';
+    cL2Val.textContent = '？ V ｜ ？ A';
+    cL2State.textContent = '（預測模式中）';
+    banner.textContent = '👁️ 提問模式開啟中：請同學先計算並預測各燈泡會不會亮、誰比較亮、安培計讀數是多少？';
+    return;
+  }
+
+  if (phy.status === 'short') {
+    cTotalI.textContent = '極大（爆表！）';
+    cTotalR.textContent = `總電阻：${phy.rTotal}`;
+    cL1Val.textContent = '0.0 V ｜ 0.00 A';
+    cL1State.textContent = '被短路（熄滅）';
+    banner.textContent = '⚠️ 危險！短路發生：電流未經燈泡直接流回電池，導線電流瞬間暴增產生高熱！';
+    banner.classList.add('warn');
+    return;
+  }
+
+  cTotalI.textContent = `${phy.iTotal.toFixed(2)} A`;
+  cTotalR.textContent = `總電阻：${phy.rTotal}`;
+  cL1Val.textContent = `${phy.v1.toFixed(1)} V ｜ ${phy.i1.toFixed(2)} A`;
+  cL1State.textContent = phy.i1 > 0 ? '發亮中' : '不亮（斷路）';
+  cL2Val.textContent = `${phy.v2.toFixed(1)} V ｜ ${phy.i2.toFixed(2)} A`;
+  cL2State.textContent = phy.i2 > 0 ? '發亮中' : (circuitState.l2Removed ? '已旋下（斷路）' : '不亮（斷路）');
+
+  if (circuitState.mode === 'single') {
+    banner.textContent = phy.status === 'open'
+      ? '💡 斷路（開路）：開關打開，迴路中斷，沒有電流通過燈泡。'
+      : `💡 通路：電池提供 ${circuitState.voltage.toFixed(1)} V 電壓推動電荷，電流 I = V / R = ${phy.iTotal.toFixed(2)} A。`;
+  } else if (circuitState.mode === 'series') {
+    banner.textContent = phy.status === 'open'
+      ? '💡 串聯「一壞全熄」：旋下 L2 後整條迴路中斷，L1 也跟著熄滅！'
+      : `💡 串聯「電流處處相等、電壓分壓」：I1 = I2 = ${phy.iTotal.toFixed(2)} A；V1 + V2 = ${circuitState.voltage.toFixed(1)} V，單燈較暗。`;
+  } else {
+    banner.textContent = '💡 並聯「電壓相等、分支獨立、分流相加」：各支路皆享全額電壓較亮；旋下 L2 或切斷 S2 完全不影響 L1 亮度！';
+  }
+}
+
+function drawBulb(ctx, x, y, label, current, removed) {
+  // 光暈
+  if (!circuitState.hideInfo && current > 0 && !removed) {
+    const power = Math.min(1, current / 3.0);
+    const grad = ctx.createRadialGradient(x, y, 8, x, y, 42 + power * 36);
+    grad.addColorStop(0, `rgba(253, 224, 71, ${0.55 + power * 0.4})`);
+    grad.addColorStop(1, 'rgba(253, 224, 71, 0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(x, y, 42 + power * 36, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.beginPath();
+  ctx.arc(x, y, 28, 0, Math.PI * 2);
+  if (removed) {
+    ctx.fillStyle = '#1e293b';
+    ctx.fill();
+    ctx.setLineDash([5, 5]);
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = 'bold 14px Microsoft JhengHei';
+    ctx.textAlign = 'center';
+    ctx.fillText('已旋下', x, y + 4);
+  } else {
+    ctx.fillStyle = (!circuitState.hideInfo && current > 0) ? '#fef08a' : '#334155';
+    ctx.fill();
+    ctx.strokeStyle = '#f8fafc';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // 燈絲
+    ctx.strokeStyle = (!circuitState.hideInfo && current > 0) ? '#ea580c' : '#94a3b8';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(x - 12, y + 8);
+    ctx.lineTo(x - 6, y - 6);
+    ctx.lineTo(x, y + 4);
+    ctx.lineTo(x + 6, y - 6);
+    ctx.lineTo(x + 12, y + 8);
+    ctx.stroke();
+  }
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 18px Microsoft JhengHei';
+  ctx.textAlign = 'center';
+  ctx.fillText(label, x, y + 48);
+}
+
+function drawParticlesOnPath(ctx, points, speed, isElectron) {
+  if (speed <= 0) return;
+  const dirPoints = isElectron ? [...points].reverse() : points;
+  let totalLen = 0;
+  const segs = [];
+  for (let i = 0; i < dirPoints.length - 1; i++) {
+    const dx = dirPoints[i + 1][0] - dirPoints[i][0];
+    const dy = dirPoints[i + 1][1] - dirPoints[i][1];
+    const len = Math.hypot(dx, dy);
+    segs.push({ x1: dirPoints[i][0], y1: dirPoints[i][1], dx, dy, len });
+    totalLen += len;
+  }
+  const spacing = 42;
+  const offset = (circuitState.phase * speed) % spacing;
+
+  ctx.fillStyle = isElectron ? '#38bdf8' : '#fb923c';
+  for (let d = offset; d < totalLen; d += spacing) {
+    let rem = d;
+    for (const s of segs) {
+      if (rem <= s.len) {
+        const t = rem / s.len;
+        const px = s.x1 + s.dx * t;
+        const py = s.y1 + s.dy * t;
+        ctx.beginPath();
+        ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        break;
+      }
+      rem -= s.len;
+    }
+  }
+}
+
+function renderCircuitCanvas() {
+  const ctx = cCtx;
+  const W = cCanvas.width, H = cCanvas.height;
+  ctx.clearRect(0, 0, W, H);
+  const phy = calcCircuitPhysics();
+  const isElec = circuitState.flowType === 'electron';
+
+  // 外框迴路座標
+  const L = 130, R = 710, T = 95, B = 345;
+
+  // 畫主要導線
+  ctx.strokeStyle = phy.status === 'short' ? '#ef4444' : '#64748b';
+  ctx.lineWidth = phy.status === 'short' ? 7 : 5;
+  ctx.lineJoin = 'round';
+
+  if (circuitState.mode !== 'parallel') {
+    // 單一 / 串聯矩形迴路
+    ctx.beginPath();
+    ctx.moveTo(L, T); ctx.lineTo(R, T);
+    ctx.lineTo(R, B); ctx.lineTo(L, B);
+    ctx.closePath();
+    ctx.stroke();
+
+    // 單一迴路短路跨接線
+    if (circuitState.mode === 'single') {
+      ctx.strokeStyle = circuitState.shorted ? '#ef4444' : '#475569';
+      ctx.lineWidth = circuitState.shorted ? 7 : 3;
+      ctx.setLineDash(circuitState.shorted ? [] : [6, 6]);
+      ctx.beginPath();
+      ctx.moveTo(270, B);
+      ctx.lineTo(270, 265);
+      ctx.lineTo(570, 265);
+      ctx.lineTo(570, B);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = circuitState.shorted ? '#fca5a5' : '#94a3b8';
+      ctx.font = 'bold 16px Microsoft JhengHei';
+      ctx.textAlign = 'center';
+      ctx.fillText(circuitState.shorted ? '⚠️ 短路導線（電阻 ≈ 0 Ω）' : '短路測試支線（斷開）', 420, 252);
+    }
+  } else {
+    // 並聯雙支路（上支路 y=220, 下支路 y=345）
+    const M = 225;
+    ctx.beginPath();
+    ctx.moveTo(L, T); ctx.lineTo(R, T);
+    ctx.lineTo(R, B); ctx.lineTo(L, B);
+    ctx.closePath();
+    ctx.stroke();
+    // 中間並聯支路
+    ctx.beginPath();
+    ctx.moveTo(230, M); ctx.lineTo(610, M);
+    ctx.moveTo(230, M); ctx.lineTo(230, B);
+    ctx.moveTo(610, M); ctx.lineTo(610, B);
+    ctx.stroke();
+  }
+
+  // 畫電池（上方中央）
+  ctx.fillStyle = '#0b1220';
+  ctx.fillRect(370, T - 26, 100, 52);
+  ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.moveTo(395, T - 24); ctx.lineTo(395, T + 24); ctx.stroke(); // 正極長線
+  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.moveTo(445, T - 13); ctx.lineTo(445, T + 13); ctx.stroke(); // 負極短粗線
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 18px Microsoft JhengHei';
+  ctx.textAlign = 'center';
+  ctx.fillText(`＋  電池 ${circuitState.voltage.toFixed(1)} V  －`, 420, T - 38);
+
+  // 畫主開關（右側）
+  ctx.fillStyle = '#0b1220';
+  ctx.fillRect(R - 20, 175, 40, 75);
+  ctx.strokeStyle = '#facc15';
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(R, 180);
+  if (circuitState.mainClosed) ctx.lineTo(R, 245);
+  else ctx.lineTo(R - 32, 232);
+  ctx.stroke();
+  ctx.fillStyle = '#fde047';
+  ctx.font = 'bold 16px Microsoft JhengHei';
+  ctx.fillText('主開關', R + 45, 218);
+
+  // 畫主幹安培計（左側）
+  ctx.beginPath();
+  ctx.arc(L, 215, 26, 0, Math.PI * 2);
+  ctx.fillStyle = '#1e293b';
+  ctx.fill();
+  ctx.strokeStyle = '#38bdf8';
+  ctx.lineWidth = 3.5;
+  ctx.stroke();
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 20px Microsoft JhengHei';
+  ctx.fillText('A', L, 222);
+
+  // 畫燈泡
+  if (circuitState.mode === 'single') {
+    drawBulb(ctx, 420, B, `燈泡 L1 (${circuitState.r1} Ω)`, phy.i1, false);
+  } else if (circuitState.mode === 'series') {
+    drawBulb(ctx, 310, B, `L1 (${circuitState.r1} Ω)`, phy.i1, false);
+    drawBulb(ctx, 530, B, `L2 (${circuitState.r2} Ω)`, phy.i2, circuitState.l2Removed);
+  } else {
+    drawBulb(ctx, 420, 225, `L1 (${circuitState.r1} Ω)`, phy.i1, false);
+    drawBulb(ctx, 420, B, `L2 (${circuitState.r2} Ω)`, phy.i2, circuitState.l2Removed);
+    // 畫支路開關狀態標示
+    ctx.fillStyle = circuitState.s1Closed ? '#86efac' : '#fca5a5';
+    ctx.font = 'bold 15px Microsoft JhengHei';
+    ctx.fillText(circuitState.s1Closed ? 'S1 閉合' : 'S1 斷開', 280, 210);
+    ctx.fillStyle = circuitState.s2Closed ? '#86efac' : '#fca5a5';
+    ctx.fillText(circuitState.s2Closed ? 'S2 閉合' : 'S2 斷開', 280, B - 16);
+  }
+
+  // 流動粒子動畫
+  if (phy.status === 'short') {
+    const shortPath = [[395, T], [L, T], [L, B], [270, B], [270, 265], [570, 265], [570, B], [R, B], [R, T], [445, T]];
+    drawParticlesOnPath(ctx, shortPath, 4.8, isElec);
+  } else if (phy.status === 'ok') {
+    if (circuitState.mode !== 'parallel') {
+      const path = [[395, T], [L, T], [L, B], [R, B], [R, T], [445, T]];
+      const spd = Math.min(3.5, 0.5 + phy.iTotal * 0.65);
+      drawParticlesOnPath(ctx, path, spd, isElec);
+    } else {
+      if (phy.i1 > 0) {
+        const p1 = [[395, T], [L, T], [L, B], [230, B], [230, 225], [610, 225], [610, B], [R, B], [R, T], [445, T]];
+        drawParticlesOnPath(ctx, p1, Math.min(3.5, 0.5 + phy.i1 * 0.65), isElec);
+      }
+      if (phy.i2 > 0) {
+        const p2 = [[395, T], [L, T], [L, B], [R, B], [R, T], [445, T]];
+        drawParticlesOnPath(ctx, p2, Math.min(3.5, 0.5 + phy.i2 * 0.65), isElec);
+      }
+    }
+  }
+}
+
+// 統一動畫迴圈
+function animate() {
+  circuitState.phase += 1.4;
+  renderElectroCanvas();
+  renderCircuitCanvas();
+  requestAnimationFrame(animate);
+}
+
+// =========================================================
+// 4. 分級闖關測驗區（15 題全新命題，嚴禁與講義重複）
+// =========================================================
+const quizData = {
+  B: {
+    desc: '🟢 基礎過關（會考 B 程度）：聚焦基本靜電微觀、電路三態、電表操作與單一歐姆定律計算。',
+    questions: [
+      {
+        q: '在生日派對上，小嵐拿橡膠氣球在乾燥的頭髮上來回摩擦後，發現氣球帶負電，頭髮則帶正電並豎立起來。關於此過程的微觀粒子變化，下列敘述何者正確？',
+        options: [
+          '(A) 氣球上的質子轉移到頭髮上，使頭髮帶正電',
+          '(B) 頭髮上的電子轉移到氣球上，且兩者總電量維持守恆',
+          '(C) 氣球在摩擦過程中憑空創造了額外的負電荷',
+          '(D) 頭髮上的原子核被破壞，質子數量因而增加'
+        ],
+        ans: 1,
+        explain: '原子核內的質子不會因摩擦而移動，真正移動的只有外圍帶負電的「電子」。頭髮失去電子轉移到氣球上，因此頭髮帶正電、氣球帶負電，且系統總電量遵守電荷守恆定律。'
+      },
+      {
+        q: '阿明組裝露營用的舊手電筒時，發現電池的正、負極銅導線在尚未進入燈泡前，因外皮破損而直接碰觸在一起，結果手電筒的電池瞬間發燙，但燈泡卻完全不亮。此現象屬於下列哪一種電路狀態？',
+        options: [
+          '(A) 通路，因為電池釋放出最大電能',
+          '(B) 斷路，因為導線沒有連接到燈泡',
+          '(C) 短路，電流未經過燈泡直接流回電池導致電流暴增',
+          '(D) 靜電感應，電流被限制在導線表面'
+        ],
+        ans: 2,
+        explain: '正負極導線未經電器直接碰觸相連稱為「短路」。由於銅導線電阻極小，電流不經燈泡直接流回電池，使導線電流瞬間暴增並產生高熱，十分危險！'
+      },
+      {
+        q: '將一個電池與小燈泡連接成閉合迴路，若電池的「正極在左側、負極在右側」，燈泡接在電池下方。當開關接通、燈泡發亮時，流經下方小燈泡的「傳統電流」與「自由電子」移動方向分別為何？',
+        options: [
+          '(A) 傳統電流由左向右；自由電子由右向左',
+          '(B) 傳統電流由右向左；自由電子由左向右',
+          '(C) 傳統電流與自由電子皆由左向右移動',
+          '(D) 傳統電流與自由電子皆由右向左移動'
+        ],
+        ans: 0,
+        explain: '在電池外部電路中，「傳統電流」定義為由正極（左）出發，經下方燈泡由左向右流回負極（右）；真實移動的「電子流」方向則完全相反，由負極（右）經燈泡由右向左流向正極（左）。'
+      },
+      {
+        q: '實驗桌上有一個具有 5 A、500 mA 與 50 mA 三個正極端子的安培計，在尚未接上電路前，小安發現指針稍微偏在「0 刻度左側」。為了正確且安全地測量待測燈泡的電流，下列操作步驟何者正確？',
+        options: [
+          '(A) 先轉動調零螺絲使指針歸零，再將安培計與燈泡並聯，導線先接 50 mA 端子',
+          '(B) 先轉動調零螺絲使指針歸零，再將安培計與燈泡串聯，導線先接 5 A 端子',
+          '(C) 不必歸零直接測量，將安培計與燈泡串聯，導線先接 500 mA 端子',
+          '(D) 將安培計直接跨接在電池正負極兩端測量最大電流'
+        ],
+        ans: 1,
+        explain: '使用電表三大原則：① 測量前先用調零螺絲歸零；② 口訣「安串伏並」，安培計必須串聯於電路中；③ 測量未知電流時，檔位應「由大而小」，先接最大範圍的 5 A 端子保護電表。'
+      },
+      {
+        q: '一輛汽車的電瓶可提供穩定的 12 V 電壓，當駕駛開啟車頭燈時，若已知單側車頭燈燈泡的等效電阻為 3 Ω，則正常發光時流經該車頭燈的電流大小為多少安培？',
+        options: [
+          '(A) 0.25 A',
+          '(B) 4 A',
+          '(C) 9 A',
+          '(D) 36 A'
+        ],
+        ans: 1,
+        explain: '依據歐姆定律 <span class="frac"><span><i>I</i> = <i>V</i></span><span><i>R</i></span></span>（即 <i>I</i> = <i>V</i> ÷ <i>R</i>），代入 <i>V</i> = 12 V、<i>R</i> = 3 Ω，可得電流 <i>I</i> = 12 ÷ 3 = 4 A。'
+      }
+    ]
+  },
+  Bpp: {
+    desc: '🟠 進階應用（會考 B++ 程度）：聚焦靜電推論、分離起電、實驗數據分析與串並聯比較。',
+    questions: [
+      {
+        q: '實驗室懸掛著 W、X、Y、Z 四顆輕質保麗龍球，已知 W 球曾與「帶正電的玻璃棒」直接接觸起電；接著依序測試兩兩靠近的情形，觀察到：「W 與 X 互相吸引」、「X 與 Y 互相排斥」、「Y 與 Z 互相排斥」。請問 X、Y、Z 三顆球的帶電情形必定為何？',
+        options: [
+          '(A) X 球可能不帶電，Y、Z 皆帶負電',
+          '(B) X、Y、Z 三球必定皆帶負電',
+          '(C) X 球帶負電，Y、Z 兩球必定帶正電',
+          '(D) X、Y 兩球帶負電，Z 球可能不帶電'
+        ],
+        ans: 1,
+        explain: 'W 與帶正電玻璃棒接觸起電，故 W 必帶「正電」。由於「X 與 Y 互相排斥」且「Y 與 Z 互相排斥」，「同性相斥」代表 X、Y、Z 三球必定都帶有相同電性（皆不可能是電中性）；又因為 W（正電）與 X 互相吸引，所以 X 必帶負電，進而確定 X、Y、Z 必定皆帶負電。'
+      },
+      {
+        q: '如課堂實驗：將兩顆原本不帶電、放在絕緣支架上的金屬球 A 與 B 互相緊靠接觸；接著小宇拿一根毛皮摩擦過的塑膠棒（帶負電）靠近 A 球左側（不接觸）。在塑膠棒尚未移開的情況下，小宇先戴上絕緣手套將 B 球向右拉開使其與 A 球分離，最後再移開塑膠棒。請問最終 A、B 兩球的帶電情形為何？',
+        options: [
+          '(A) A 球帶正電，B 球帶負電',
+          '(B) A 球帶負電，B 球帶正電',
+          '(C) A、B 兩球皆帶正電',
+          '(D) A、B 兩球皆恢復電中性'
+        ],
+        ans: 0,
+        explain: '塑膠棒帶負電靠近 A 左側時，會把兩金屬球內的自由電子推向遠端 B 球，使 A 球缺電子帶正電、B 球多電子帶負電。在塑膠棒未移開前先將 B 球分離，電子便無法回流，因此最後移開塑膠棒後，A 球保持帶正電、B 球保持帶負電。'
+      },
+      {
+        q: '定溫下，小傑測得兩條歐姆式電阻線 P 與 Q 的電流資料：將電阻線 P 單獨接在 6 V 電池時，流過電流為 2 A；將電阻線 Q 單獨接在 6 V 電池時，流過電流為 1 A。若改將 P 與 Q「並聯」接在一個 9 V 的電源兩端，請問電源流出的主幹總電流為多少安培？',
+        options: [
+          '(A) 1.0 A',
+          '(B) 3.0 A',
+          '(C) 4.5 A',
+          '(D) 9.0 A'
+        ],
+        ans: 2,
+        explain: '先求兩電阻線的電阻：<i>R</i><sub>P</sub> = 6 V ÷ 2 A = 3 Ω；<i>R</i><sub>Q</sub> = 6 V ÷ 1 A = 6 Ω。改為並聯接在 9 V 電源時，各支路電壓皆為 9 V，故 <i>I</i><sub>P</sub> = 9 ÷ 3 = 3 A，<i>I</i><sub>Q</sub> = 9 ÷ 6 = 1.5 A；並聯總電流為各支路相加：<i>I</i><sub>總</sub> = 3 + 1.5 = 4.5 A。'
+      },
+      {
+        q: '某商店門口掛了甲、乙兩組裝飾燈串（使用完全相同規格的燈泡與相同電壓的電源），其中甲組將 3 顆燈泡「串聯」，乙組將 3 顆燈泡「並聯」。請問正常亮燈時哪一組的單顆燈泡較亮？若兩組各自不小心燒壞了其中 1 顆燈泡，兩組剩餘 2 顆燈泡的亮滅狀態為何？',
+        options: [
+          '(A) 甲組較亮；甲組剩餘 2 顆全熄滅，乙組剩餘 2 顆仍亮',
+          '(B) 乙組較亮；甲組剩餘 2 顆全熄滅，乙組剩餘 2 顆仍正常發亮',
+          '(C) 乙組較亮；甲、乙兩組剩餘的 2 顆燈泡皆會立刻熄滅',
+          '(D) 兩組一樣亮；甲組剩餘 2 顆變亮，乙組剩餘 2 顆熄滅'
+        ],
+        ans: 1,
+        explain: '並聯時每顆燈泡各自享有電源全額電壓，故乙組單顆燈泡「較亮」（甲組三燈平分電壓較暗）。當燒壞 1 顆燈泡時，甲組為串聯，會發生「一壞全熄」連鎖斷路；乙組為並聯，各支路獨立，剩餘 2 顆燈泡依然正常發亮且亮度不變。'
+      },
+      {
+        q: '下表為四條不同金屬導線的規格資料。若小婷想設計實驗探究「導線截面積大小對電阻的影響」，應選用哪兩條導線作為對照組？此外，若將選出的其中一條金屬導線用打火機微幅加熱使其溫度升高（接在同一電池上），通過該導線的電流會如何變化？',
+        table: {
+          headers: ['導線編號', '材質', '長度 (cm)', '截面積 (mm<sup>2</sup>)'],
+          rows: [
+            ['甲', '銅', '20', '2'],
+            ['乙', '銅', '40', '2'],
+            ['丙', '銅', '20', '4'],
+            ['丁', '鎳鉻絲', '20', '4']
+          ]
+        },
+        options: [
+          '(A) 選甲與乙；加熱後電流變大',
+          '(B) 選甲與丙；加熱後電流變小',
+          '(C) 選丙與丁；加熱後電流變小',
+          '(D) 選甲與丙；加熱後電流不變'
+        ],
+        ans: 1,
+        explain: '探討「截面積」對電阻的影響，需遵守控制變因法：材質相同、長度相同，僅「截面積」不同，故應選「甲與丙」（皆為銅、長 20 cm，截面積分別為 2 與 4 mm<sup>2</sup>）。一般金屬導體溫度升高時電阻會「變大」，在電壓不變下，由 <i>I</i> = <i>V</i> ÷ <i>R</i> 可知電流會「變小」。'
+      }
+    ]
+  },
+  Ap: {
+    desc: '🔴 精熟挑戰（會考 A+ 程度）：聚焦感應起電除錯、局部短路計算、導線幾何變形與複合電路推論。',
+    questions: [
+      {
+        q: '小哲想對一個置於絕緣墊上的電中性鋁罐進行感應起電。他拿毛皮摩擦過的負電氣球靠近鋁罐左側（不接觸），並用手指輕觸鋁罐右側接地；但接下來他卻「誤先移開負電氣球，最後才將手指移開鋁罐」。請問此操作過程中「接地瞬間的電子流向」，以及全部操作結束後拿此鋁罐靠近「不帶電的輕小鋁箔片」會發生什麼現象？',
+        options: [
+          '(A) 接地時電子由鋁罐流向地面；操作結束後鋁罐帶正電，會吸引鋁箔片',
+          '(B) 接地時電子由地面流向鋁罐；操作結束後鋁罐帶負電，會吸引鋁箔片',
+          '(C) 接地時電子由鋁罐流向地面；操作結束後鋁罐恢復電中性，與鋁箔片無作用力',
+          '(D) 接地時質子由地面流向鋁罐；操作結束後鋁罐恢復電中性，與鋁箔片互斥'
+        ],
+        ans: 2,
+        explain: '負電氣球靠近左側時，排斥鋁罐內自由電子經由手指「由鋁罐流向地面」。但因小哲「先移開氣球」才移開手指，失去外來排斥力後，原本流走的電子會立刻從地面經手指回流進鋁罐，使鋁罐「恢復電中性」！兩者皆不帶電，靠近鋁箔片時不會產生靜電力。'
+      },
+      {
+        q: '某電路將 9 V 電池、甲電阻（3 Ω）與乙電阻（6 Ω）依序「串聯」成閉合迴路。小凱想測量流經電路的電流，卻誤將內阻極小（可視為 0 Ω）的安培計直接「並聯」跨接在乙電阻（6 Ω）的兩端。請問按下開關形成通路後，安培計的讀數與流經乙電阻的電流分別為何？',
+        options: [
+          '(A) 安培計讀數為 1 A；流經乙電阻電流為 1 A',
+          '(B) 安培計讀數為 3 A；流經乙電阻電流趨近於 0 A',
+          '(C) 安培計讀數為 1.5 A；流經乙電阻電流為 1.5 A',
+          '(D) 整個電池瞬間燒毀，安培計讀數為 0 A'
+        ],
+        ans: 1,
+        explain: '安培計內阻極小，並聯跨接在乙電阻兩端會把「乙電阻局部短路」，電流經過甲電阻（3 Ω）後，幾乎全部改走無電阻的安培計回電池（流經乙電阻電流趨近於 0 A）。此時迴路總電阻僅剩甲電阻 3 Ω，故安培計讀數為 <i>I</i> = 9 V ÷ 3 Ω = 3 A。'
+      },
+      {
+        q: '一條材質均勻、長度為 40 cm、截面積為 1 mm<sup>2</sup> 的電熱絲，單獨接在 8 V 電池兩端時，測得通過的電流為 0.5 A。若在定溫下將這條電熱絲從中點對折並緊密絞合成一條「長度 20 cm、截面積 2 mm<sup>2</sup>」的新電熱絲，再接回同一個 8 V 電池兩端，則此新電熱絲的電阻與流經的電流各為何？',
+        options: [
+          '(A) 電阻為 4 Ω，電流為 2.0 A',
+          '(B) 電阻為 8 Ω，電流為 1.0 A',
+          '(C) 電阻為 16 Ω，電流為 0.5 A',
+          '(D) 電阻為 2 Ω，電流為 4.0 A'
+        ],
+        ans: 0,
+        explain: '原電阻 <i>R</i><sub>1</sub> = 8 V ÷ 0.5 A = 16 Ω。同材質定溫下，電阻與長度成正比、與截面積成反比：長度變為原本的 <span class="frac"><span>1</span><span>2</span></span>，截面積變為原本的 2 倍，故新電阻 <i>R</i><sub>2</sub> = 16 Ω × <span class="frac"><span>1</span><span>2</span></span> ÷ 2 = 4 Ω。接回 8 V 電池時，新電流 <i>I</i><sub>2</sub> = 8 V ÷ 4 Ω = 2.0 A。'
+      },
+      {
+        q: '某款露營用 12 V 直流電暖器內部裝有兩條完全相同、電阻皆為 6 Ω 的發熱絲。透過面板開關可切換三種加熱模式：「弱暖模式（兩條發熱絲串聯）」、「中暖模式（僅通電一條發熱絲）」、「強暖模式（兩條發熱絲並聯）」。請問這三種模式下，流經電源主幹的總電流大小比例（弱暖：中暖：強暖）為何？',
+        options: [
+          '(A) 1：2：3',
+          '(B) 1：2：4',
+          '(C) 2：1：4',
+          '(D) 4：2：1'
+        ],
+        ans: 1,
+        explain: '電源電壓固定為 12 V：<br>① 弱暖（串聯）：總電阻 = 6 + 6 = 12 Ω，主幹電流 = 12 ÷ 12 = 1 A；<br>② 中暖（單條）：總電阻 = 6 Ω，主幹電流 = 12 ÷ 6 = 2 A；<br>③ 強暖（並聯）：兩支路各有 12 ÷ 6 = 2 A，主幹總電流 = 2 + 2 = 4 A。<br>故三段電流比為 1：2：4。'
+      },
+      {
+        q: '如圖所示的電路中，電池電壓為 12 V，電阻 <i>R</i><sub>1</sub> = 4 Ω，<i>R</i><sub>2</sub> = 12 Ω，電路中裝有三個開關 <i>K</i><sub>1</sub>、<i>K</i><sub>2</sub>、<i>K</i><sub>3</sub>。比較狀態甲「只閉合 <i>K</i><sub>2</sub>（<i>K</i><sub>1</sub>、<i>K</i><sub>3</sub> 斷開）」與狀態乙「斷開 <i>K</i><sub>2</sub>，同時閉合 <i>K</i><sub>1</sub> 與 <i>K</i><sub>3</sub>」，請問兩種狀態下「流經電阻 <i>R</i><sub>1</sub> 的電流比（<i>I</i><sub>甲</sub>：<i>I</i><sub>乙</sub>）」為何？',
+        svg: `<svg width="460" height="205" viewBox="0 0 460 205" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
+          <rect x="2" y="2" width="456" height="201" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+          <!-- 電池於左側 -->
+          <line x1="60" y1="35" x2="60" y2="85" stroke="#0f172a" stroke-width="3"/>
+          <line x1="45" y1="85" x2="75" y2="85" stroke="#dc2626" stroke-width="4"/>
+          <line x1="52" y1="98" x2="68" y2="98" stroke="#2563eb" stroke-width="5"/>
+          <line x1="60" y1="98" x2="60" y2="165" stroke="#0f172a" stroke-width="3"/>
+          <text x="28" y="96" font-size="15" font-weight="bold" fill="#0f172a">12V</text>
+          <!-- 上下主線與支路 -->
+          <line x1="60" y1="35" x2="390" y2="35" stroke="#0f172a" stroke-width="3"/>
+          <line x1="60" y1="165" x2="390" y2="165" stroke="#0f172a" stroke-width="3"/>
+          <!-- R1 在上方中間 (140~220) -->
+          <rect x="140" y="22" width="76" height="26" rx="4" fill="#dbeafe" stroke="#1e40af" stroke-width="2.5"/>
+          <text x="178" y="40" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e3a8a">R₁=4Ω</text>
+          <!-- K1 在上方右側 (280~340) -->
+          <circle cx="280" cy="35" r="4" fill="#0f172a"/>
+          <circle cx="340" cy="35" r="4" fill="#0f172a"/>
+          <line x1="280" y1="35" x2="330" y2="16" stroke="#d97706" stroke-width="3"/>
+          <text x="310" y="55" font-size="14" font-weight="bold" text-anchor="middle" fill="#b45309">K₁</text>
+          <!-- K3 在下方左側 (130~190) -->
+          <circle cx="130" cy="165" r="4" fill="#0f172a"/>
+          <circle cx="190" cy="165" r="4" fill="#0f172a"/>
+          <line x1="130" y1="165" x2="180" y2="146" stroke="#d97706" stroke-width="3"/>
+          <text x="160" y="185" font-size="14" font-weight="bold" text-anchor="middle" fill="#b45309">K₃</text>
+          <!-- R2 在下方右側 (250~330) -->
+          <rect x="245" y="152" width="84" height="26" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+          <text x="287" y="170" font-size="14" font-weight="bold" text-anchor="middle" fill="#14532d">R₂=12Ω</text>
+          <!-- K2 橋接於 x=230 -->
+          <line x1="230" y1="35" x2="230" y2="75" stroke="#0f172a" stroke-width="3"/>
+          <line x1="230" y1="125" x2="230" y2="165" stroke="#0f172a" stroke-width="3"/>
+          <circle cx="230" cy="75" r="4" fill="#0f172a"/>
+          <circle cx="230" cy="125" r="4" fill="#0f172a"/>
+          <line x1="230" y1="75" x2="212" y2="118" stroke="#dc2626" stroke-width="3"/>
+          <text x="252" y="105" font-size="14" font-weight="bold" fill="#b91c1c">K₂</text>
+          <!-- 右側封閉線 -->
+          <line x1="390" y1="35" x2="390" y2="165" stroke="#0f172a" stroke-width="3"/>
+        </svg>`,
+        options: [
+          '(A) 1：3',
+          '(B) 1：4',
+          '(C) 3：4',
+          '(D) 4：1'
+        ],
+        ans: 1,
+        explain: '・<b>狀態甲（只閉合 <i>K</i><sub>2</sub>）</b>：電流由電池正極流出，依序經過 <i>R</i><sub>1</sub> → <i>K</i><sub>2</sub> → <i>R</i><sub>2</sub> 回到負極，兩電阻為「串聯」，總電阻 = 4 + 12 = 16 Ω，故流經 <i>R</i><sub>1</sub> 的電流 <i>I</i><sub>甲</sub> = 12 ÷ 16 = 0.75 A。<br>・<b>狀態乙（斷開 <i>K</i><sub>2</sub>，閉合 <i>K</i><sub>1</sub>、<i>K</i><sub>3</sub>）</b>：<i>R</i><sub>1</sub> 與 <i>R</i><sub>2</sub> 形成上下兩條「並聯」支路，各自享有 12 V 全額電壓，故流經 <i>R</i><sub>1</sub> 的電流 <i>I</i><sub>乙</sub> = 12 ÷ 4 = 3 A。<br>・因此 <i>I</i><sub>甲</sub>：<i>I</i><sub>乙</sub> = 0.75：3 = 1：4。'
+      }
+    ]
+  }
+};
+
+let currentTier = 'B';
+const userAnswers = { B: {}, Bpp: {}, Ap: {} };
+
+function switchTier(tier) {
+  currentTier = tier;
+  document.getElementById('tabTierB').classList.toggle('active', tier === 'B');
+  document.getElementById('tabTierBpp').classList.toggle('active', tier === 'Bpp');
+  document.getElementById('tabTierAp').classList.toggle('active', tier === 'Ap');
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const tierObj = quizData[currentTier];
+  document.getElementById('tierDesc').textContent = tierObj.desc;
+  const listEl = document.getElementById('quizList');
+  listEl.innerHTML = '';
+
+  tierObj.questions.forEach((item, idx) => {
+    const picked = userAnswers[currentTier][idx];
+    const isAnswered = picked !== undefined;
+    const isCorrect = picked === item.ans;
+
+    const card = document.createElement('div');
+    card.className = 'q-card';
+
+    let html = `<div class="q-title"><span class="q-num">第 ${idx + 1} 題</span>${item.q}</div>`;
+
+    if (item.svg) {
+      html += `<div class="q-diagram">${item.svg}</div>`;
+    }
+
+    if (item.table) {
+      html += `<table class="data-table"><thead><tr>${item.table.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>`;
+      html += item.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
+      html += `</tbody></table>`;
+    }
+
+    html += `<div class="options-grid">`;
+    item.options.forEach((optText, oIdx) => {
+      let cls = 'opt-btn';
+      if (isAnswered) {
+        if (oIdx === item.ans) cls += ' correct';
+        else if (oIdx === picked) cls += ' wrong';
+      }
+      html += `<button class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="selectOption(${idx}, ${oIdx})">${optText}</button>`;
+    });
+    html += `</div>`;
+
+    if (isAnswered) {
+      html += `
+        <div class="q-feedback">
+          <span class="status-tag ${isCorrect ? 'ok' : 'no'}">
+            ${isCorrect ? '✅ 答對了！' : `❌ 答錯了，正確答案為 ${['(A)', '(B)', '(C)', '(D)'][item.ans]}`}
+          </span>
+          <button class="btn btn-outline" onclick="toggleExplain('${currentTier}_${idx}')">📖 展開 / 收合教師解析</button>
+        </div>
+        <div class="explain-box" id="exp_${currentTier}_${idx}">
+          <b>💡 教師解析：</b>${item.explain}
+        </div>
+      `;
+    }
+
+    card.innerHTML = html;
+    listEl.appendChild(card);
+  });
+
+  updateScores();
+}
+
+function selectOption(qIdx, optIdx) {
+  if (userAnswers[currentTier][qIdx] !== undefined) return;
+  userAnswers[currentTier][qIdx] = optIdx;
+  renderQuiz();
+}
+
+function toggleExplain(id) {
+  const el = document.getElementById('exp_' + id);
+  if (el) el.classList.toggle('open');
+}
+
+function resetCurrentTier() {
+  userAnswers[currentTier] = {};
+  renderQuiz();
+}
+
+function updateScores() {
+  let tierScore = 0;
+  quizData[currentTier].questions.forEach((q, idx) => {
+    if (userAnswers[currentTier][idx] === q.ans) tierScore++;
+  });
+  document.getElementById('tierScoreText').textContent = `本區得分：${tierScore} / 5`;
+
+  let totalScore = 0;
+  ['B', 'Bpp', 'Ap'].forEach(t => {
+    quizData[t].questions.forEach((q, idx) => {
+      if (userAnswers[t][idx] === q.ans) totalScore++;
+    });
+  });
+  document.getElementById('globalScorePill').textContent = `目前得分：${totalScore} / 15 題`;
+}
+
+// 初始化
+updateElectroReadout();
+updateCircuitParams();
+renderQuiz();
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>
