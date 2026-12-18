@@ -70,21 +70,79 @@
       font-weight: 700;
       padding: 10px 20px;
       border-radius: 10px;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .go-btn:hover {
+      background: #0a365c;
+    }
+    .unit-box {
+      padding: 20px 24px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .unit-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .dl-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+    }
+    .dl-label {
+      font-size: 16px;
+      font-weight: 700;
+      color: #334155;
+    }
+    .dl-btn {
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #0f4c81;
+      border: 2px solid #93c5fd;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .dl-btn:hover {
+      background: #eff6ff;
+      border-color: #0f4c81;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>國中自然／理化互動教學網站</h1>
-    <p class="subtitle">教室大螢幕投影與平板練習專用｜點選單元即可開始互動模擬與分級測驗</p>
+    <h1>國中自然／理化互動教學網站 ＆ 講義目錄</h1>
+    <p class="subtitle">教室大螢幕投影與平板練習專用｜點選單元即可進入互動模擬、線上測驗或下載列印講義</p>
     <div class="card-list">
-      <a class="site-card" href="./basic-electrostatics-and-circuits.html">
-        <div>
-          <div class="site-title">單元一：基本靜電現象與電路｜互動教學網站</div>
-          <div class="site-desc">包含靜電微觀起電模擬器、基本與串並聯電路實驗室，以及 15 題全新命題之 B / B++ / A+ 三級測驗</div>
+      <div class="unit-box">
+        <div class="unit-top">
+          <div>
+            <div class="site-title">單元一：基本靜電現象與電路｜互動教學網站</div>
+            <div class="site-desc">包含靜電微觀起電模擬器、基本與串並聯電路實驗室，以及 15 題全新命題之 B / B++ / A+ 三級測驗</div>
+          </div>
+          <a class="go-btn" href="./basic-electrostatics-and-circuits.html">進入網站 →</a>
         </div>
-        <span class="go-btn">進入網站 →</span>
-      </a>
+        <div class="dl-bar">
+          <span class="dl-label">📂 本單元講義與題庫下載：</span>
+          <a class="dl-btn" href="./handouts/basic-electrostatics-and-circuits.pdf" target="_blank">🖨️ 講義 PDF（可直接列印）</a>
+          <a class="dl-btn" href="./handouts/basic-electrostatics-and-circuits.docx" download>📝 講義 Word (.docx)</a>
+          <a class="dl-btn" href="./handouts/basic-electrostatics-and-circuits.md" target="_blank">📄 講義 Markdown (.md)</a>
+          <a class="dl-btn" href="./handouts/basic-electrostatics-and-circuits-web-quiz.md" target="_blank">🎯 網頁版 15 題題庫 (.md)</a>
+        </div>
+      </div>
       <a class="site-card" href="./unit5_temperature_and_heat.html">
         <div>
           <div class="site-title">單元 5：溫度與熱｜互動教學網站</div>
