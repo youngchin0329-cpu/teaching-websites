@@ -11,6 +11,7 @@
 
 | 單元名稱 | 適用年級／科目 | 線上互動網站公開網址 | 線上講義與題庫公開下載網址 |
 | :--- | :--- | :--- | :--- |
+| **物質的基本結構** | 國中八年級理化 | https://youngchin0329-cpu.github.io/teaching-websites/basic-structure-of-matter.html | [PDF 列印版](https://youngchin0329-cpu.github.io/teaching-websites/handouts/basic-structure-of-matter.pdf) ｜ [Word 編輯版](https://youngchin0329-cpu.github.io/teaching-websites/handouts/basic-structure-of-matter.docx) ｜ [講義 MD](https://youngchin0329-cpu.github.io/teaching-websites/handouts/basic-structure-of-matter.md) ｜ [網頁 15 題題庫 MD](https://youngchin0329-cpu.github.io/teaching-websites/handouts/basic-structure-of-matter-web-quiz.md) |
 | **單元一：基本靜電現象與電路** | 國中九年級理化 | https://youngchin0329-cpu.github.io/teaching-websites/basic-electrostatics-and-circuits.html | [PDF 列印版](https://youngchin0329-cpu.github.io/teaching-websites/handouts/basic-electrostatics-and-circuits.pdf) ｜ [Word 編輯版](https://youngchin0329-cpu.github.io/teaching-websites/handouts/basic-electrostatics-and-circuits.docx) ｜ [講義 MD](https://youngchin0329-cpu.github.io/teaching-websites/handouts/basic-electrostatics-and-circuits.md) ｜ [網頁 15 題題庫 MD](https://youngchin0329-cpu.github.io/teaching-websites/handouts/basic-electrostatics-and-circuits-web-quiz.md) |
 | **單元五：溫度與熱** | 國中八年級理化 | https://youngchin0329-cpu.github.io/teaching-websites/unit5_temperature_and_heat.html | — |
 
@@ -23,17 +24,23 @@ d:\Antigraivity工作\
 ├── GEMINI.md                                  # 專案全域教學教材開發規範
 ├── README.md                                  # 專案總覽、公開網址清單與操作說明（本檔案）
 ├── 公開互動教學網站總目錄.url                   # 雙擊直接開啟公開網站首頁捷徑
-├── 單元一_基本靜電現象與電路_公開網站.url        # 雙擊直接開啟單元一公開互動網站捷徑
+├── 單元_物質的基本結構_公開網站.url             # 雙擊直接開啟「物質的基本結構」公開互動網站捷徑
+├── 單元一_基本靜電現象與電路_公開網站.url        # 雙擊直接開啟「基本靜電現象與電路」公開互動網站捷徑
 ├── 教材與互動網站製作範本.md                    # 新單元「講義＋Word/PDF＋互動網站＋公開發佈」一條龍提示詞範本
 ├── publish-websites.ps1                       # 將專案與 websites/ 同步發佈至 GitHub 與 GitHub Pages 的腳本
 ├── .agents/skills/                            # 專屬 AI 技能定義（make-handout、make-web-sim）
 ├── handouts/                                  # 教學講義與題庫產出區
+│   ├── basic-structure-of-matter.md                    # 物質的基本結構講義原始檔
+│   ├── basic-structure-of-matter.docx                  # 物質的基本結構可編輯 Word 列印檔
+│   ├── basic-structure-of-matter.pdf                   # 物質的基本結構直接列印 PDF 檔
+│   ├── basic-structure-of-matter-web-quiz.md           # 物質的基本結構網頁版全新 15 題題庫與詳解
 │   ├── basic-electrostatics-and-circuits.md            # 單元一講義原始檔（含公開網址、例題類題、B/B++/A+ 題組）
 │   ├── basic-electrostatics-and-circuits.docx          # 單元一可編輯 Word 列印檔（原生數學公式排版）
 │   ├── basic-electrostatics-and-circuits.pdf           # 單元一直接列印 PDF 檔（題目卷與詳解專區獨立分頁）
 │   └── basic-electrostatics-and-circuits-web-quiz.md   # 單元一網頁版全新 15 題分級題庫與詳解
 └── websites/                                  # 公開互動網站區（同步發佈至 GitHub Pages）
     ├── index.html                                      # 互動教學網站＆講義下載總目錄首頁
+    ├── basic-structure-of-matter.html                  # 物質的基本結構互動網站
     ├── basic-electrostatics-and-circuits.html          # 單元一：基本靜電現象與電路互動網站
     ├── unit5_temperature_and_heat.html                 # 單元五：溫度與熱互動網站
     └── handouts/                                       # 隨公開網站發佈之講義與題庫下載目錄
